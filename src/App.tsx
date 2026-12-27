@@ -1,10 +1,11 @@
 import { useEffect, type ReactNode } from 'react';
+import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { ui } from './content/ui';
 import { useLang } from './i18n/LanguageContext';
 
-/** The shell every page shares: skip link, header, the page itself and the footer. */
+/** The shell every page shares: skip link, header, the page itself, the contact band and the footer. */
 export function App({ children }: { children: ReactNode }) {
   const { t } = useLang();
 
@@ -30,7 +31,10 @@ export function App({ children }: { children: ReactNode }) {
         {t(ui.a11y.skip)}
       </a>
       <Header />
-      <main id="main">{children}</main>
+      <main id="main">
+        {children}
+        <Contact />
+      </main>
       <Footer />
     </>
   );

@@ -5,17 +5,8 @@
   height: var(--header-h);
   display: flex;
   align-items: center;
-  border-bottom: 1px solid transparent;
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease;
-}
-
-.header[data-solid] {
-  background: var(--header-bg);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  border-bottom-color: var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
 }
 
 .inner {
@@ -29,8 +20,6 @@
   display: inline-grid;
   flex-shrink: 0;
   gap: 0.05rem;
-  padding-left: 0.7rem;
-  border-left: 2px solid var(--accent);
   color: var(--text);
   text-decoration: none;
   font-family: var(--font-display);
@@ -45,20 +34,16 @@
 }
 
 .brandName {
-  font-size: 0.98rem;
+  font-size: 1.3rem;
   font-weight: 700;
   line-height: 1.15;
-  letter-spacing: 0.01em;
   white-space: nowrap;
 }
 
 .brandText {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.9rem;
   font-weight: 500;
   line-height: 1.2;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
   color: var(--text-dim);
 }
 
@@ -75,21 +60,23 @@
 .nav a {
   display: block;
   padding: 0.45rem 0.65rem;
-  border-radius: 6px;
-  color: var(--text-muted);
-  font-size: 0.9rem;
-  font-weight: 500;
+  border-radius: var(--radius);
+  color: var(--text);
+  font-size: 1.02rem;
+  font-weight: 600;
+  white-space: nowrap;
   text-decoration: none;
 }
 
 .nav a:hover {
-  color: var(--text);
-  background: var(--surface);
+  color: var(--accent);
 }
 
-.nav a[aria-current='location'] {
+.nav a[aria-current='page'] {
   color: var(--accent);
-  background: var(--accent-soft);
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 8px;
 }
 
 .actions {
@@ -103,7 +90,7 @@
   display: inline-flex;
   padding: 3px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: var(--bg-elev);
 }
 
@@ -113,10 +100,9 @@
   min-width: 40px;
   min-height: 32px;
   padding: 0 0.5rem;
-  border-radius: 5px;
+  border-radius: var(--radius);
   color: var(--text-dim);
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.9rem;
   font-weight: 500;
   text-decoration: none;
 }
@@ -126,8 +112,10 @@
 }
 
 .lang a[aria-current='page'] {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 700;
+  box-shadow: 0 0 0 1px var(--border-strong);
 }
 
 .resume {
@@ -135,24 +123,20 @@
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  min-width: 40px;
-  min-height: 40px;
-  padding: 0 0.8rem;
-  border: 1px solid var(--accent-line);
-  border-radius: 8px;
-  background: var(--accent-soft);
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 1rem;
+  border-radius: var(--radius);
+  background: var(--tint);
   color: var(--accent-strong);
-  font-family: var(--font-display);
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: 1rem;
+  font-weight: 700;
   text-decoration: none;
 }
 
 .resume:hover {
-  background: color-mix(in srgb, var(--accent) 20%, transparent);
-  color: var(--accent-strong);
+  background: var(--brand-strong);
+  color: var(--on-brand);
 }
 
 .menuBtn {
@@ -160,7 +144,7 @@
 }
 
 /* Icon-only resume button before the nav runs out of room. */
-@media (max-width: 1040px) {
+@media (max-width: 1100px) {
   .resume {
     padding: 0;
   }
@@ -168,10 +152,15 @@
   .resumeText {
     display: none;
   }
+
+  .nav a {
+    padding-inline: 0.45rem;
+    font-size: 1rem;
+  }
 }
 
-/* The name plus four links fit down to about 900 px; below that they move into the menu. */
-@media (max-width: 900px) {
+/* The name plus five links fit down to about 1000 px; below that they move into the menu. */
+@media (max-width: 1000px) {
   .actions {
     margin-left: auto;
   }
@@ -182,7 +171,7 @@
     width: 44px;
     height: 44px;
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: var(--radius);
     background: var(--bg-elev);
     color: var(--text);
     cursor: pointer;
@@ -196,7 +185,7 @@
     right: 0;
     margin: 0;
     padding: 0.5rem var(--gutter) 1rem;
-    background: color-mix(in srgb, var(--bg) 97%, transparent);
+    background: var(--surface);
     border-bottom: 1px solid var(--border);
   }
 
@@ -229,11 +218,7 @@
   }
 
   .brandName {
-    font-size: 0.88rem;
-  }
-
-  .brand {
-    padding-left: 0.5rem;
+    font-size: 1.15rem;
   }
 
   .lang a {
@@ -253,7 +238,7 @@
   }
 
   .brandName {
-    font-size: 0.8rem;
+    font-size: 1.1rem;
   }
 
   .lang {
@@ -278,5 +263,17 @@
     width: 40px;
     min-height: 40px;
     height: 40px;
+  }
+}
+
+/* The narrowest phones, and larger screens zoomed to 400%. */
+@media (max-width: 350px) {
+  .inner {
+    gap: var(--space-2);
+    padding-inline: var(--space-3);
+  }
+
+  .actions {
+    gap: var(--space-1);
   }
 }

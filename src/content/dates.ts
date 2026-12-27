@@ -7,10 +7,10 @@ const months: L<string[]> = {
 
 export const present: L = { en: 'Present', pt: 'atual' };
 
-/** "2022-11" → "Nov 2022" / "nov 2022". Dates are stored as ISO months so they stay machine-readable. */
+/** "2022-11" → "Nov 2022" / "nov/2022". Dates are stored as ISO months so they stay machine-readable. */
 export function monthYear(iso: string, lang: Lang): string {
   const [year, month] = iso.split('-').map(Number);
-  return `${months[lang][month - 1]} ${year}`;
+  return `${months[lang][month - 1]}${lang === 'pt' ? '/' : ' '}${year}`;
 }
 
 /** "2019-02-22" → "Feb 22, 2019" / "22/02/2019". */

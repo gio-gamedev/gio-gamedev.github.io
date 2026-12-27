@@ -5,7 +5,7 @@
   width: 40px;
   height: 40px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: var(--bg-elev);
   color: var(--text-muted);
   cursor: pointer;
@@ -15,7 +15,7 @@
 }
 
 .toggle:hover {
-  border-color: var(--accent-line);
+  border-color: var(--accent);
   color: var(--accent);
 }
 

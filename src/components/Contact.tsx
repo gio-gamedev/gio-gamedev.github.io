@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { contactFacts, profile } from '../content/profile';
+import { contactFacts, identity } from '../content/identity';
 import { ui } from '../content/ui';
 import { useLang } from '../i18n/LanguageContext';
 import { Abbr } from './Abbr';
@@ -26,9 +26,9 @@ async function copyText(text: string) {
 /** Ways to get in touch on the left; the facts recruiters filter on and the resume files on the right. */
 export function Contact() {
   const { t } = useLang();
-  const { links } = profile;
+  const { links } = identity;
   const [copied, setCopied] = useState(false);
-  const cv = t(profile.cv);
+  const cv = t(identity.cv);
   const cvHref = encodeURI(cv);
 
   useEffect(() => {
@@ -51,10 +51,6 @@ export function Contact() {
               <a className="btn btn-primary" href={`mailto:${links.email}`}>
                 <Icon name="mail" />
                 {links.email}
-              </a>
-              <a className="btn btn-ghost" href={`tel:${links.phone.replace(/[^\d+]/g, '')}`}>
-                <Icon name="phone" />
-                {links.phone}
               </a>
               <a className="btn btn-ghost" href={links.linkedin} target="_blank" rel="noopener noreferrer">
                 <Icon name="linkedin" />

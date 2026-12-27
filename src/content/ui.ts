@@ -1,40 +1,10 @@
-import { profile } from './profile';
-import { appCount, gameCount, projects } from './projects';
+import { identity } from './identity';
 import type { L } from './types';
 
-const NAME = profile.name;
+const NAME = identity.name;
 
 /** Interface labels. Long-form content lives in profile.ts and projects.ts. */
 export const ui = {
-  meta: {
-    // The job title stays in English on both versions; the Portuguese description carries the local
-    // wording as well, so a search in Portuguese still matches.
-    title: {
-      en: `${NAME} | Game QA Analyst`,
-      pt: `${NAME} | Game QA Analyst`,
-    },
-    description: {
-      en: (years: number) =>
-        `Game QA Analyst with ${years} years in game studios: ${gameCount} games and ${appCount} web applications tested on Roblox, Fortnite (UEFN), The Sandbox, mobile, PC and 3D tablets. Selected projects, experience, recognition and resume.`,
-      pt: (years: number) =>
-        `Game QA Analyst (Analista de QA de Jogos) com ${years} anos em estúdios: ${gameCount} jogos e ${appCount} aplicações web testados em Roblox, Fortnite (UEFN), The Sandbox, mobile, PC e tablets 3D. Projetos selecionados, experiência, reconhecimento e currículo.`,
-    },
-    galleryTitle: {
-      en: `Game QA catalog — ${NAME}`,
-      pt: `Catálogo de QA de jogos — ${NAME}`,
-    },
-    galleryDescription: {
-      en: (n: number) =>
-        `All ${n} titles ${NAME} tested as QA (${gameCount} games and ${appCount} web apps), by platform: Roblox, Fortnite (UEFN), The Sandbox, mobile, PC, ports to telco stores and Lume Pad 3D tablets, and web.`,
-      pt: (n: number) =>
-        `Os ${n} títulos que ${NAME} testou como QA (${gameCount} jogos e ${appCount} aplicações web), por plataforma: Roblox, Fortnite (UEFN), The Sandbox, mobile, PC, portes para lojas telco e tablets 3D Lume Pad, e web.`,
-    },
-    jobTitle: { en: 'Game QA Analyst', pt: 'Game QA Analyst' },
-    ogImageAlt: {
-      en: `${NAME} — Game QA portfolio`,
-      pt: `${NAME} — portfólio de QA de jogos`,
-    },
-  },
   a11y: {
     skip: { en: 'Skip to content', pt: 'Pular para o conteúdo' },
     mainNav: { en: 'Main navigation', pt: 'Navegação principal' },
@@ -44,11 +14,9 @@ export const ui = {
     newTab: { en: '(opens in a new tab)', pt: '(abre em nova aba)' },
   },
   nav: {
+    home: { en: 'Home', pt: 'Início' },
+    practice: { en: 'QA process', pt: 'Processo de QA' },
     projects: { en: 'Projects', pt: 'Projetos' },
-    experience: { en: 'Experience', pt: 'Experiência' },
-    skills: { en: 'Skills', pt: 'Competências' },
-    recognition: { en: 'Recognition', pt: 'Reconhecimento' },
-    education: { en: 'Education', pt: 'Formação' },
     contact: { en: 'Contact', pt: 'Contato' },
   },
   header: {
@@ -61,7 +29,6 @@ export const ui = {
     resumeLabel: { en: 'Download resume (PDF, English)', pt: 'Baixar currículo (PDF, português)' },
     photo: { en: `Photo of ${NAME}`, pt: `Foto de ${NAME}` },
     facts: { en: 'At a glance', pt: 'Em resumo' },
-    specialties: { en: 'Areas of QA', pt: 'Áreas de QA' },
   },
   resume: {
     pdf: { en: 'Resume (PDF)', pt: 'Currículo (PDF)' },
@@ -69,44 +36,41 @@ export const ui = {
     viewLabel: { en: 'View resume (PDF, opens in a new tab)', pt: 'Ver currículo (PDF, abre em nova aba)' },
   },
   sections: {
-    projects: { en: 'Selected QA Projects', pt: 'Projetos de QA em destaque' },
+    projects: { en: 'Selected QA projects', pt: 'Projetos de QA em destaque' },
     // The counts live in the catalog block below the cards, so they are not repeated here.
     projectsSubtitle: {
-      en: 'Selected projects that demonstrate experience across different platforms, project stages and kinds of QA.',
-      pt: 'Projetos selecionados para demonstrar a atuação em diferentes plataformas, fases de projeto e tipos de QA.',
+      en: 'Six games from different platforms, tested at different stages of development.',
+      pt: 'Seis jogos de plataformas diferentes, testados em diferentes fases do desenvolvimento.',
     },
-    experience: { en: 'Work Experience', pt: 'Experiência profissional' },
+    experience: { en: 'Work experience', pt: 'Experiência profissional' },
     skills: { en: 'Skills', pt: 'Competências' },
-    skillsSubtitle: {
-      en: 'Practices, tools and platforms used day to day, grouped by area.',
-      pt: 'Práticas, ferramentas e plataformas do dia a dia, agrupadas por área.',
-    },
     recognition: { en: 'Recognition', pt: 'Reconhecimento' },
-    education: { en: 'Education & Certificates', pt: 'Formação e certificados' },
+    gaming: { en: 'Gaming background', pt: 'Repertório de jogos' },
+    education: { en: 'Education and certificates', pt: 'Formação e certificados' },
   },
   projects: {
     contribution: { en: 'My contribution', pt: 'Minha contribuição' },
     compliance: { en: 'Compliance', pt: 'Compliance' },
     details: { en: 'View details', pt: 'Ver detalhes' },
-    scopeFull: { en: 'QA scope', pt: 'Escopo de QA' },
+    scopeFull: { en: 'Full list of tests', pt: 'Lista completa de testes' },
     product: { en: 'The product', pt: 'O produto' },
-    // Mini case-study projects only (see caseStudy in projects.ts): Context/Challenge/Contribution/
-    // Approach/Result, in that order, instead of the compact Product/QA-scope pair.
-    challenge: { en: 'QA challenge', pt: 'Desafio de QA' },
-    approach: { en: 'QA approach', pt: 'Abordagem de QA' },
+    // Mini case-study projects only (see caseStudy in projects.ts): Product/Challenge/Contribution/
+    // Result, in that order.
+    challenge: { en: 'Challenge', pt: 'Desafio' },
     result: { en: 'Result', pt: 'Resultado' },
-    brands: { en: 'Brands, IPs and platforms', pt: 'Marcas, IPs e plataformas' },
-    moreBrands: {
-      en: (n: number) => `+${n} more`,
-      pt: (n: number) => `+${n} mais`,
+    brands: { en: 'Brands I have worked with', pt: 'Marcas com que trabalhei' },
+    brandsSubtitle: {
+      en: 'Clubs, companies and IPs in the games and apps I tested.',
+      pt: 'Clubes, empresas e IPs dos jogos e aplicativos que testei.',
     },
-    catalogTitle: { en: 'Full catalog', pt: 'Catálogo completo' },
+    otherBrands: { en: 'Also:', pt: 'Também:' },
+    catalogTitle: { en: 'All projects', pt: 'Todos os projetos' },
     // One line that spells out how the two counts add up ("97 titles: 90 games + 7 web apps").
     catalogSummary: {
-      en: `${projects.length} titles: ${gameCount} games + ${appCount} web apps`,
-      pt: `${projects.length} títulos: ${gameCount} jogos + ${appCount} aplicações web`,
+      en: (games: number, apps: number) => `${games + apps} titles: ${games} games and ${apps} web apps`,
+      pt: (games: number, apps: number) => `${games + apps} títulos: ${games} jogos e ${apps} aplicações web`,
     },
-    seeAll: { en: 'See the full catalog', pt: 'Ver o catálogo completo' },
+    seeAll: { en: 'See all projects', pt: 'Ver todos os projetos' },
     byOrigin: {
       en: (studio: string) => `by ${studio}`,
       pt: (studio: string) => `de ${studio}`,
@@ -115,49 +79,41 @@ export const ui = {
       en: (name: string) => `formerly ${name}`,
       pt: (name: string) => `antes ${name}`,
     },
-    // Mirrors universalTesting in projects.ts (functional + regression on every project).
-    universal: {
-      en: 'Every title includes functional and regression testing; the typical scope beyond that is listed per platform.',
-      pt: 'Todos os títulos incluem testes funcionais e de regressão; o escopo típico além disso aparece em cada plataforma.',
-    },
-    scope: { en: 'Typical QA scope', pt: 'Escopo típico de QA' },
-    publicNote: {
-      en: 'Product figures come from the stores and platforms, with their source and the month checked.',
-      pt: 'Os números do produto vêm das lojas e plataformas, com a fonte e o mês da consulta.',
-    },
   },
   gallery: {
-    // The heading itself shows how the total splits, so the two counts never look like a contradiction.
-    title: {
-      en: (n: number) => `Full catalog: ${n} titles — ${gameCount} games + ${appCount} web apps`,
-      pt: (n: number) => `Catálogo completo: ${n} títulos — ${gameCount} jogos + ${appCount} aplicações web`,
-    },
+    // The line under the heading shows how the total splits, so the counts never look like a contradiction.
+    title: { en: 'QA projects', pt: 'Projetos de QA' },
     intro: {
-      en: () => 'Every title tested in QA, by platform. At Hermit Crab Game Studio unless noted.',
-      pt: () => 'Todos os títulos testados em QA, por plataforma. Na Hermit Crab Game Studio, salvo indicação.',
+      en: (games: number, apps: number) => `${games + apps} titles tested (${games} games and ${apps} web apps) on mobile, PC, Roblox, Fortnite and The Sandbox.`,
+      pt: (games: number, apps: number) => `${games + apps} títulos testados (${games} jogos e ${apps} aplicações web) em mobile, PC, Roblox, Fortnite e The Sandbox.`,
     },
-    back: { en: 'Back to the portfolio', pt: 'Voltar ao portfólio' },
     filters: { en: 'Filter by platform', pt: 'Filtrar por plataforma' },
     all: { en: 'All', pt: 'Todos' },
-    search: { en: 'Search titles', pt: 'Buscar títulos' },
-    searchPlaceholder: { en: 'Title, studio or platform', pt: 'Título, estúdio ou plataforma' },
-    toSearch: { en: 'Back to search and filters', pt: 'Voltar à busca e aos filtros' },
-    toSearchShort: { en: 'Search', pt: 'Buscar' },
-    results: {
-      en: (n: number) => `${n} ${n === 1 ? 'title' : 'titles'}`,
-      pt: (n: number) => `${n} ${n === 1 ? 'título' : 'títulos'}`,
+    tests: { en: 'Tests:', pt: 'Testes:' },
+    games: {
+      en: (n: number) => `${n} ${n === 1 ? 'game' : 'games'}`,
+      pt: (n: number) => `${n} ${n === 1 ? 'jogo' : 'jogos'}`,
     },
-    clear: { en: 'Clear filters', pt: 'Limpar filtros' },
-    empty: {
-      en: 'No titles match this search. Try another word or clear the filters.',
-      pt: 'Nenhum título corresponde à busca. Tente outra palavra ou limpe os filtros.',
+    apps: {
+      en: (n: number) => `${n} web apps`,
+      pt: (n: number) => `${n} aplicações web`,
     },
+    showAll: {
+      en: (n: number) => `See all ${n} games`,
+      pt: (n: number) => `Ver os ${n} jogos`,
+    },
+    showLess: { en: 'Show fewer', pt: 'Mostrar menos' },
+  },
+  practice: {
+    title: { en: 'QA process', pt: 'Processo de QA' },
+    intro: {
+      en: 'How I plan tests, investigate bugs and validate builds, with real cases.',
+      pt: 'Como planejo os testes, investigo bugs e valido builds, com casos reais.',
+    },
+    seeAll: { en: 'See the full process', pt: 'Ver o processo completo' },
   },
   experience: {
-    earlier: {
-      en: (range: string) => `Earlier technology roles (${range})`,
-      pt: (range: string) => `Cargos anteriores em tecnologia (${range})`,
-    },
+    details: { en: 'View responsibilities', pt: 'Ver atividades' },
   },
   recognition: {
     team: { en: 'Team', pt: 'Equipe' },
@@ -165,8 +121,10 @@ export const ui = {
     testimonial: { en: 'Recommendation', pt: 'Recomendação' },
     original: { en: 'Original recommendation in Portuguese', pt: '' },
     // Shown above the English version, so nobody mistakes it for what was actually written.
-    translation: { en: 'Reference translation · the quote above is the original wording', pt: '' },
-    gallery: { en: 'Testathon 2024 photo gallery', pt: 'Galeria de fotos do Testathon 2024' },
+    translation: { en: 'Translation of the recommendation above', pt: '' },
+    open: { en: 'See photos and team', pt: 'Ver fotos e equipe' },
+    excerpt: { en: 'Translated excerpt', pt: '' },
+    full: { en: 'Read the full recommendation', pt: 'Ler a recomendação completa' },
     previous: { en: 'Previous photo', pt: 'Foto anterior' },
     next: { en: 'Next photo', pt: 'Próxima foto' },
     photoOf: {
@@ -184,29 +142,21 @@ export const ui = {
     diploma: { en: 'Diploma issued', pt: 'Diploma emitido' },
     viewDiploma: { en: 'View diploma', pt: 'Ver diploma' },
     close: { en: 'Close', pt: 'Fechar' },
-    birthDateHidden: { en: 'birth date hidden', pt: 'data de nascimento ocultada' },
     enlarge: { en: 'enlarge', pt: 'ampliar' },
-    overall: { en: 'Overall', pt: 'Resultado geral' },
     issued: { en: 'Issued', pt: 'Emitido em' },
-    certificatePdf: { en: 'EF SET certificate (PDF)', pt: 'Certificado EF SET (PDF)' },
-    verify: { en: 'Verify at cert.efset.org', pt: 'Verificar em cert.efset.org' },
-    certificateDetails: { en: 'Certificate details', pt: 'Detalhes do certificado' },
+    certificateDetails: { en: 'View certificate', pt: 'Ver certificado' },
   },
   contact: {
-    title: { en: "Let's connect", pt: 'Entre em contato' },
+    title: { en: 'Get in touch', pt: 'Entre em contato' },
     text: {
-      en: 'For professional opportunities, reach me by email or on LinkedIn.',
-      pt: 'Para oportunidades profissionais, entre em contato por e-mail ou LinkedIn.',
+      en: 'Shall we talk about your Game QA role?',
+      pt: 'Vamos conversar sobre a sua vaga de QA de jogos?',
     },
     copyDiscord: { en: 'Copy Discord username', pt: 'Copiar usuário do Discord' },
     discordCopied: { en: 'Discord username copied', pt: 'Usuário do Discord copiado' },
     resume: { en: 'Resume', pt: 'Currículo' },
   },
   footer: {
-    built: {
-      en: 'Built with React + Vite · Hosted on GitHub Pages',
-      pt: 'Feito com React + Vite · Hospedado no GitHub Pages',
-    },
     updated: {
       en: (date: string) => `Updated ${date}`,
       pt: (date: string) => `Atualizado em ${date}`,

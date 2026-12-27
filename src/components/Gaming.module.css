@@ -1,0 +1,30 @@
+.list {
+  display: grid;
+  grid-template-columns: var(--thirds);
+  /* Inside one card, but on the same columns as the three cards above. */
+  gap: var(--space-5) calc(var(--gap) + 2 * var(--card-pad) + 2px);
+  margin: 0;
+}
+
+.list dt {
+  font-family: var(--font-display);
+  font-size: var(--fs-label);
+  line-height: 1.12;
+  font-weight: 700;
+}
+
+.list dd {
+  margin: var(--space-3) 0 0;
+  color: var(--text-muted);
+}
+
+/* A name moves to the next line whole, instead of leaving its number behind. */
+.list dd span {
+  display: inline-block;
+}
+
+@media (max-width: 960px) {
+  .list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

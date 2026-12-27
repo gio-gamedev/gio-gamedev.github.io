@@ -19,7 +19,7 @@ try {
 }
 
 const template = await readFile(path.join(root, 'scripts', 'og.html'), 'utf8');
-const html = template.replace(/\{\{(years|titles)\}\}/g, (_, key) => String(data[key]));
+const html = template.replace(/\{\{(years|games)\}\}/g, (_, key) => String(data[key]));
 if (html.includes('{{')) throw new Error('scripts/og.html still has an unfilled placeholder');
 
 // Chrome screenshots a file, so the filled template is written next to the original (same relative
@@ -47,4 +47,4 @@ try {
   await rm(page, { force: true });
 }
 
-console.log(`wrote public/og-image.png (${data.years}+ yrs, ${data.titles} titles)`);
+console.log(`wrote public/og-image.png (${data.years}+ yrs, ${data.games} games)`);

@@ -28,6 +28,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: npm run lint
       - run: npm run build
       # Smoke, accessibility (axe, both themes) and resume-file checks before anything is published.
       - run: npx playwright install --with-deps chromium

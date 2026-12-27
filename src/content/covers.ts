@@ -1,7 +1,6 @@
 // Generated from the final image package (images/IMAGENS-PORTFOLIO-AJUSTES-FINAIS, not in git) by
 // the local cover script; do not edit by hand. Files: public/covers/<slug>-<width>.webp, one per width.
-// fit: 'cover' fills the 16:9 frame (art close to 16:9); 'contain' shows the whole image over a blurred copy.
-export type CoverArt = { widths: number[]; width: number; height: number; fit: 'cover' | 'contain' };
+export type CoverArt = { widths: number[]; width: number; height: number };
 
 export const covers: Record<string, CoverArt> = {
   "pro-kick-simulator": {
@@ -12,8 +11,7 @@ export const covers: Record<string, CoverArt> = {
       795
     ],
     "width": 795,
-    "height": 598,
-    "fit": "contain"
+    "height": 598
   },
   "caixa-universe": {
     "widths": [
@@ -21,8 +19,7 @@ export const covers: Record<string, CoverArt> = {
       480
     ],
     "width": 480,
-    "height": 480,
-    "fit": "contain"
+    "height": 480
   },
   "corrida-do-galo": {
     "widths": [
@@ -30,8 +27,7 @@ export const covers: Record<string, CoverArt> = {
       498
     ],
     "width": 498,
-    "height": 280,
-    "fit": "cover"
+    "height": 280
   },
   "vasco-universe": {
     "widths": [
@@ -39,8 +35,7 @@ export const covers: Record<string, CoverArt> = {
       498
     ],
     "width": 498,
-    "height": 280,
-    "fit": "cover"
+    "height": 280
   },
   "desafio-motochefe": {
     "widths": [
@@ -48,8 +43,7 @@ export const covers: Record<string, CoverArt> = {
       497
     ],
     "width": 497,
-    "height": 280,
-    "fit": "cover"
+    "height": 280
   },
   "ginga-no-gelo": {
     "widths": [
@@ -57,8 +51,7 @@ export const covers: Record<string, CoverArt> = {
       498
     ],
     "width": 498,
-    "height": 280,
-    "fit": "cover"
+    "height": 280
   },
   "goal-clash": {
     "widths": [
@@ -66,8 +59,7 @@ export const covers: Record<string, CoverArt> = {
       498
     ],
     "width": 498,
-    "height": 280,
-    "fit": "cover"
+    "height": 280
   },
   "gremio-universe": {
     "widths": [
@@ -75,8 +67,7 @@ export const covers: Record<string, CoverArt> = {
       498
     ],
     "width": 498,
-    "height": 280,
-    "fit": "cover"
+    "height": 280
   },
   "mimi-s-dream-builders": {
     "widths": [
@@ -86,8 +77,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 1000,
-    "fit": "contain"
+    "height": 1000
   },
   "obby-dificil-sports-land-parkour-do-ginga": {
     "widths": [
@@ -95,8 +85,7 @@ export const covers: Record<string, CoverArt> = {
       498
     ],
     "width": 498,
-    "height": 280,
-    "fit": "cover"
+    "height": 280
   },
   "os-chocolix": {
     "widths": [
@@ -106,8 +95,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 450,
-    "fit": "cover"
+    "height": 450
   },
   "push-players-for-a-pet": {
     "widths": [
@@ -117,8 +105,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 450,
-    "fit": "cover"
+    "height": 450
   },
   "sports-land-parque-do-ginga": {
     "widths": [
@@ -128,8 +115,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 450,
-    "fit": "cover"
+    "height": 450
   },
   "football-tycoon-soccer-tycoon": {
     "widths": [
@@ -139,8 +125,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 450,
-    "fit": "cover"
+    "height": 450
   },
   "tuning-cars-tycoon": {
     "widths": [
@@ -150,8 +135,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 450,
-    "fit": "cover"
+    "height": 450
   },
   "world-soccer-tycoon": {
     "widths": [
@@ -161,8 +145,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 450,
-    "fit": "cover"
+    "height": 450
   },
   "skate-tycoon": {
     "widths": [
@@ -172,8 +155,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 450,
-    "fit": "cover"
+    "height": 450
   },
   "baseball-tycoon": {
     "widths": [
@@ -183,8 +165,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 450,
-    "fit": "cover"
+    "height": 450
   },
   "soccer-team-tycoon": {
     "widths": [
@@ -194,8 +175,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 450,
-    "fit": "cover"
+    "height": 450
   },
   "football-tycoon-2": {
     "widths": [
@@ -205,8 +185,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 450,
-    "fit": "cover"
+    "height": 450
   },
   "american-football-tycoon": {
     "widths": [
@@ -216,8 +195,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 450,
-    "fit": "cover"
+    "height": 450
   },
   "surf-tycoon": {
     "widths": [
@@ -227,8 +205,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 450,
-    "fit": "cover"
+    "height": 450
   },
   "coconuts-vs-pirates": {
     "widths": [
@@ -238,8 +215,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 450,
-    "fit": "cover"
+    "height": 450
   },
   "football-goal-tycoon": {
     "widths": [
@@ -249,8 +225,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 450,
-    "fit": "cover"
+    "height": 450
   },
   "football-tycoon-3": {
     "widths": [
@@ -260,8 +235,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 450,
-    "fit": "cover"
+    "height": 450
   },
   "ice-hockey-tycoon": {
     "widths": [
@@ -271,8 +245,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 450,
-    "fit": "cover"
+    "height": 450
   },
   "prop-hunt-rio": {
     "widths": [
@@ -282,8 +255,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 450,
-    "fit": "cover"
+    "height": 450
   },
   "red-vs-blue-paintball": {
     "widths": [
@@ -293,8 +265,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 450,
-    "fit": "cover"
+    "height": 450
   },
   "skate-trick-simulator": {
     "widths": [
@@ -304,8 +275,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 450,
-    "fit": "cover"
+    "height": 450
   },
   "sports-onlyup": {
     "widths": [
@@ -315,8 +285,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 450,
-    "fit": "cover"
+    "height": 450
   },
   "street-champions": {
     "widths": [
@@ -326,8 +295,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 450,
-    "fit": "cover"
+    "height": 450
   },
   "volley-tycoon": {
     "widths": [
@@ -337,8 +305,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 450,
-    "fit": "cover"
+    "height": 450
   },
   "the-walking-dead-through-the-tower": {
     "widths": [
@@ -348,8 +315,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 450,
-    "fit": "cover"
+    "height": 450
   },
   "deepak-chopra-oasis-of-quantum-consciousness": {
     "widths": [
@@ -357,8 +323,7 @@ export const covers: Record<string, CoverArt> = {
       480
     ],
     "width": 480,
-    "height": 270,
-    "fit": "cover"
+    "height": 270
   },
   "dungeon-siege-farmlands": {
     "widths": [
@@ -368,8 +333,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 450,
-    "fit": "cover"
+    "height": 450
   },
   "jamiroquai-escape-the-insanity": {
     "widths": [
@@ -379,8 +343,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 450,
-    "fit": "cover"
+    "height": 450
   },
   "liberty-legends": {
     "widths": [
@@ -390,8 +353,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 450,
-    "fit": "cover"
+    "height": 450
   },
   "maradona-ascension": {
     "widths": [
@@ -401,8 +363,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 450,
-    "fit": "cover"
+    "height": 450
   },
   "nobel-land-by-metapeace": {
     "widths": [
@@ -412,8 +373,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 450,
-    "fit": "cover"
+    "height": 450
   },
   "spinnin-records-world-s-biggest-demo-drop": {
     "widths": [
@@ -423,8 +383,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 450,
-    "fit": "cover"
+    "height": 450
   },
   "sports-land-city-center": {
     "widths": [
@@ -434,8 +393,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 450,
-    "fit": "cover"
+    "height": 450
   },
   "sports-land-manager-legends": {
     "widths": [
@@ -445,8 +403,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 450,
-    "fit": "cover"
+    "height": 450
   },
   "sportsland-halloween": {
     "widths": [
@@ -456,8 +413,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 450,
-    "fit": "cover"
+    "height": 450
   },
   "stonebridge-dungeon-siege": {
     "widths": [
@@ -467,8 +423,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 450,
-    "fit": "cover"
+    "height": 450
   },
   "surrealisbon": {
     "widths": [
@@ -478,8 +433,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 450,
-    "fit": "cover"
+    "height": 450
   },
   "the-shebeen": {
     "widths": [
@@ -489,8 +443,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 450,
-    "fit": "cover"
+    "height": 450
   },
   "the-valley-of-belonging-ii": {
     "widths": [
@@ -500,8 +453,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 450,
-    "fit": "cover"
+    "height": 450
   },
   "psg-football-freestyle": {
     "widths": [
@@ -509,8 +461,7 @@ export const covers: Record<string, CoverArt> = {
       480
     ],
     "width": 480,
-    "height": 480,
-    "fit": "contain"
+    "height": 480
   },
   "arcane-merge-fantasy-mix": {
     "widths": [
@@ -518,8 +469,7 @@ export const covers: Record<string, CoverArt> = {
       512
     ],
     "width": 512,
-    "height": 512,
-    "fit": "contain"
+    "height": 512
   },
   "all-stars-merge": {
     "widths": [
@@ -527,8 +477,7 @@ export const covers: Record<string, CoverArt> = {
       512
     ],
     "width": 512,
-    "height": 512,
-    "fit": "contain"
+    "height": 512
   },
   "arsenal-freestyle-show": {
     "widths": [
@@ -538,8 +487,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 449,
-    "fit": "cover"
+    "height": 449
   },
   "barcelona-football-freestyle": {
     "widths": [
@@ -549,8 +497,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 600,
-    "fit": "contain"
+    "height": 600
   },
   "benfica-football-merge": {
     "widths": [
@@ -560,8 +507,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 600,
-    "fit": "contain"
+    "height": 600
   },
   "funtasticteam-football-manager": {
     "widths": [
@@ -569,8 +515,7 @@ export const covers: Record<string, CoverArt> = {
       512
     ],
     "width": 512,
-    "height": 512,
-    "fit": "contain"
+    "height": 512
   },
   "sportia-football-cup": {
     "widths": [
@@ -580,8 +525,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 420,
-    "fit": "contain"
+    "height": 420
   },
   "time-brasil-gameplay": {
     "widths": [
@@ -589,8 +533,7 @@ export const covers: Record<string, CoverArt> = {
       512
     ],
     "width": 512,
-    "height": 512,
-    "fit": "contain"
+    "height": 512
   },
   "sportia": {
     "widths": [
@@ -600,8 +543,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 450,
-    "fit": "cover"
+    "height": 450
   },
   "adventure-llama": {
     "widths": [
@@ -609,8 +551,7 @@ export const covers: Record<string, CoverArt> = {
       460
     ],
     "width": 460,
-    "height": 215,
-    "fit": "contain"
+    "height": 215
   },
   "bump-it-up": {
     "widths": [
@@ -620,8 +561,7 @@ export const covers: Record<string, CoverArt> = {
       712
     ],
     "width": 712,
-    "height": 400,
-    "fit": "cover"
+    "height": 400
   },
   "double-bounce": {
     "widths": [
@@ -629,8 +569,7 @@ export const covers: Record<string, CoverArt> = {
       480
     ],
     "width": 480,
-    "height": 480,
-    "fit": "contain"
+    "height": 480
   },
   "fire-and-ice-run": {
     "widths": [
@@ -638,8 +577,7 @@ export const covers: Record<string, CoverArt> = {
       400
     ],
     "width": 400,
-    "height": 300,
-    "fit": "contain"
+    "height": 300
   },
   "guitar-drum-music-run": {
     "widths": [
@@ -649,8 +587,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 450,
-    "fit": "cover"
+    "height": 450
   },
   "guitar-drum-rainbow-band": {
     "widths": [
@@ -660,8 +597,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 450,
-    "fit": "cover"
+    "height": 450
   },
   "hang-the-kings": {
     "widths": [
@@ -669,8 +605,7 @@ export const covers: Record<string, CoverArt> = {
       460
     ],
     "width": 460,
-    "height": 215,
-    "fit": "contain"
+    "height": 215
   },
   "hello-kitty-activity-book-for-kids": {
     "widths": [
@@ -678,8 +613,7 @@ export const covers: Record<string, CoverArt> = {
       480
     ],
     "width": 480,
-    "height": 480,
-    "fit": "contain"
+    "height": 480
   },
   "knight-swap": {
     "widths": [
@@ -687,8 +621,7 @@ export const covers: Record<string, CoverArt> = {
       460
     ],
     "width": 460,
-    "height": 215,
-    "fit": "contain"
+    "height": 215
   },
   "knights-retreat": {
     "widths": [
@@ -696,8 +629,7 @@ export const covers: Record<string, CoverArt> = {
       460
     ],
     "width": 460,
-    "height": 215,
-    "fit": "contain"
+    "height": 215
   },
   "kukulcan": {
     "widths": [
@@ -707,8 +639,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 600,
-    "fit": "contain"
+    "height": 600
   },
   "qubine": {
     "widths": [
@@ -716,8 +647,7 @@ export const covers: Record<string, CoverArt> = {
       315
     ],
     "width": 315,
-    "height": 250,
-    "fit": "contain"
+    "height": 250
   },
   "spin-football-rush": {
     "widths": [
@@ -727,8 +657,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 800,
-    "fit": "contain"
+    "height": 800
   },
   "sportia-football-cup-gameloft": {
     "widths": [
@@ -738,8 +667,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 450,
-    "fit": "cover"
+    "height": 450
   },
   "super-mombo-quest": {
     "widths": [
@@ -747,8 +675,7 @@ export const covers: Record<string, CoverArt> = {
       460
     ],
     "width": 460,
-    "height": 215,
-    "fit": "contain"
+    "height": 215
   },
   "tetragon": {
     "widths": [
@@ -756,8 +683,7 @@ export const covers: Record<string, CoverArt> = {
       460
     ],
     "width": 460,
-    "height": 215,
-    "fit": "contain"
+    "height": 215
   },
   "tinker-racers": {
     "widths": [
@@ -765,8 +691,7 @@ export const covers: Record<string, CoverArt> = {
       460
     ],
     "width": 460,
-    "height": 215,
-    "fit": "contain"
+    "height": 215
   },
   "tropical-kong-penalty": {
     "widths": [
@@ -774,8 +699,7 @@ export const covers: Record<string, CoverArt> = {
       480
     ],
     "width": 480,
-    "height": 480,
-    "fit": "contain"
+    "height": 480
   },
   "unlock-the-king": {
     "widths": [
@@ -783,8 +707,7 @@ export const covers: Record<string, CoverArt> = {
       460
     ],
     "width": 460,
-    "height": 215,
-    "fit": "contain"
+    "height": 215
   },
   "gremio-eclub": {
     "widths": [
@@ -794,8 +717,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 599,
-    "fit": "contain"
+    "height": 599
   },
   "vasco-eclub": {
     "widths": [
@@ -805,8 +727,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 1000,
-    "fit": "contain"
+    "height": 1000
   },
   "bolao-da-uol-2026": {
     "widths": [
@@ -816,16 +737,14 @@ export const covers: Record<string, CoverArt> = {
       750
     ],
     "width": 750,
-    "height": 421,
-    "fit": "cover"
+    "height": 421
   },
   "bolao-gre-nal-2026": {
     "widths": [
       216
     ],
     "width": 216,
-    "height": 219,
-    "fit": "contain"
+    "height": 219
   },
   "manchester-city-freestyle-academy": {
     "widths": [
@@ -835,8 +754,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 450,
-    "fit": "cover"
+    "height": 450
   },
   "logic-pic": {
     "widths": [
@@ -846,8 +764,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 1422,
-    "fit": "contain"
+    "height": 1422
   },
   "rumble-kong-league": {
     "widths": [
@@ -857,8 +774,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 450,
-    "fit": "cover"
+    "height": 450
   },
   "tetragon-2": {
     "widths": [
@@ -868,8 +784,7 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 799,
-    "fit": "contain"
+    "height": 799
   },
   "rkl-arcade-slam": {
     "widths": [
@@ -879,7 +794,6 @@ export const covers: Record<string, CoverArt> = {
       800
     ],
     "width": 800,
-    "height": 562,
-    "fit": "contain"
+    "height": 562
   }
 };

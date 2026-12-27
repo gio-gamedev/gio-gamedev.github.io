@@ -3,13 +3,14 @@ import { projectName, projects } from './content/projects';
 import { SITE_URL } from './content/site';
 import { qaYears } from './content/stats';
 import type { Lang } from './content/types';
-import { ui } from './content/ui';
+import { meta } from './content/meta';
 import type { Page } from './i18n/routes';
 
 export { SITE_URL };
 
 const pageUrl: Record<Page, Record<Lang, string>> = {
   home: { en: `${SITE_URL}/`, pt: `${SITE_URL}/pt/` },
+  practice: { en: `${SITE_URL}/qa-process/`, pt: `${SITE_URL}/pt/processo-de-qa/` },
   projects: { en: `${SITE_URL}/projects/`, pt: `${SITE_URL}/pt/projetos/` },
 };
 const ogLocale: Record<Lang, string> = { en: 'en_US', pt: 'pt_BR' };
@@ -24,7 +25,7 @@ function person(lang: Lang, description: string) {
     '@type': 'Person',
     name: profile.name,
     alternateName: [profile.shortName, 'Giovanni S. Mariano'],
-    jobTitle: ui.meta.jobTitle[lang],
+    jobTitle: meta.jobTitle[lang],
     description,
     url: pageUrl.home[lang],
     image: `${SITE_URL}/avatar.webp`,
@@ -40,13 +41,13 @@ function person(lang: Lang, description: string) {
       '@type': 'Occupation',
       name: profile.title.en,
       occupationLocation: { '@type': 'Country', name: 'Brazil' },
-      skills: skills.flatMap((group) => group.items.en).join(', '),
+      skills: [...new Set(skills.flatMap((group) => group.items.en))].join(', '),
     },
     alumniOf: education.map((item) => ({ '@type': 'EducationalOrganization', name: item.institution })),
     hasCredential: [
       {
         '@type': 'EducationalOccupationalCredential',
-        name: `${efset.name.en} — ${efset.level} (${efset.score}, Reading & Listening)`,
+        name: `${efset.name.en} — ${efset.level}`,
         recognizedBy: { '@type': 'Organization', name: efset.issuer },
         url: efset.verify,
       },
@@ -59,6 +60,12 @@ function person(lang: Lang, description: string) {
     award: `${recognition.result.en} — ${recognition.event} ${recognition.year} (team award)`,
     knowsAbout: [
       'Game QA',
+      'Game testing',
+      'Quality assurance',
+      'Manual testing',
+      'Regression testing',
+      'Test cases',
+      'Bug reporting',
       'Roblox',
       'Fortnite (UEFN)',
       'The Sandbox',
@@ -76,10 +83,18 @@ function person(lang: Lang, description: string) {
 export function headTags(lang: Lang, page: Page = 'home'): { htmlLang: string; tags: string } {
   const other: Lang = lang === 'en' ? 'pt' : 'en';
   const url = pageUrl[page][lang];
-  const rawTitle = page === 'home' ? ui.meta.title[lang] : ui.meta.galleryTitle[lang];
+  const [rawTitle, description] = {
+    home: [meta.title[lang], meta.description[lang](qaYears)],
+    practice: [meta.practiceTitle[lang], meta.practiceDescription[lang]],
+    projects: [meta.galleryTitle[lang], meta.galleryDescription[lang](projects.length)],
+  }[page];
+  // What the page lists, for the structured data; the practice page has no list of its own.
+  const items = {
+    home: [],
+    practice: [],
+    projects: projects.map((p) => ({ name: projectName(p, lang), url: p.links?.[0] })),
+  }[page];
   const title = escapeHtml(rawTitle);
-  const description =
-    page === 'home' ? ui.meta.description[lang](qaYears) : ui.meta.galleryDescription[lang](projects.length);
 
   const data =
     page === 'home'
@@ -100,16 +115,18 @@ export function headTags(lang: Lang, page: Page = 'home'): { htmlLang: string; t
           dateModified: __BUILD_DATE__,
           description,
           about: { '@type': 'Person', name: profile.name, url: pageUrl.home[lang] },
-          mainEntity: {
-            '@type': 'ItemList',
-            numberOfItems: projects.length,
-            itemListElement: projects.map((p, i) => ({
-              '@type': 'ListItem',
-              position: i + 1,
-              name: projectName(p, lang),
-              ...(p.links?.[0] ? { url: p.links[0] } : {}),
-            })),
-          },
+          ...(items.length > 0 && {
+            mainEntity: {
+              '@type': 'ItemList',
+              numberOfItems: items.length,
+              itemListElement: items.map((item, i) => ({
+                '@type': 'ListItem',
+                position: i + 1,
+                name: item.name,
+                ...(item.url ? { url: item.url } : {}),
+              })),
+            },
+          }),
         };
 
   const tags = [
@@ -120,8 +137,9 @@ export function headTags(lang: Lang, page: Page = 'home'): { htmlLang: string; t
     `<link rel="alternate" hreflang="pt-BR" href="${pageUrl[page].pt}" />`,
     `<link rel="alternate" hreflang="x-default" href="${pageUrl[page].en}" />`,
     `<link rel="alternate" type="application/json" href="${SITE_URL}/resume.json" title="JSON Resume" />`,
+    `<link rel="alternate" type="text/plain" href="${SITE_URL}/llms.txt" title="Profile in plain text" />`,
     `<meta property="og:type" content="${page === 'home' ? 'profile' : 'website'}" />`,
-    `<meta property="og:site_name" content="${escapeHtml(profile.name)} — ${escapeHtml(ui.meta.jobTitle[lang])}" />`,
+    `<meta property="og:site_name" content="${escapeHtml(profile.name)} — ${escapeHtml(meta.jobTitle[lang])}" />`,
     `<meta property="og:url" content="${url}" />`,
     `<meta property="og:title" content="${title}" />`,
     `<meta property="og:description" content="${escapeHtml(description)}" />`,
@@ -130,7 +148,7 @@ export function headTags(lang: Lang, page: Page = 'home'): { htmlLang: string; t
     `<meta property="og:image" content="${SITE_URL}/og-image.png" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
-    `<meta property="og:image:alt" content="${escapeHtml(ui.meta.ogImageAlt[lang])}" />`,
+    `<meta property="og:image:alt" content="${escapeHtml(meta.ogImageAlt[lang])}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`,
   ];

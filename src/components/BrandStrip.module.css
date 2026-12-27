@@ -1,53 +1,69 @@
-.group + .group {
-  margin-top: 1.1rem;
-  padding-top: 1.1rem;
-  border-top: 1px solid var(--border);
-}
-
-.group {
-  margin-top: 1.1rem;
-}
-
-.groupTitle {
-  font-size: 0.82rem;
-  font-weight: 500;
-  color: var(--text-dim);
-}
-
+/* A wall of logos: 8 x 2 on a computer, 4 x 4 on a tablet or phone. */
 .list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 0;
-  margin-top: 0.4rem;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  /* Two logos take the width of one skill card below. */
+  gap: var(--space-5) var(--gap);
   list-style: none;
-  font-family: var(--font-display);
-  font-size: clamp(0.95rem, 1.8vw, 1.05rem);
-  font-weight: 600;
-  letter-spacing: 0.02em;
+}
+
+/* Light in both themes: the logos keep their own colors, and the dark ones stay readable. */
+.list a {
+  display: grid;
+  place-items: center;
+  height: 112px;
+  padding: var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: light-dark(#fff, #e9ecf2);
+  transition: border-color 0.15s;
+}
+
+.list a:hover {
+  border-color: var(--accent);
+}
+
+.list img {
+  width: 100%;
+  object-fit: contain;
+}
+
+.badge {
+  height: 84px;
+}
+
+.wide {
+  height: 48px;
+}
+
+/* The official file has white text, made for dark backgrounds. */
+.list img[src*='chopra'] {
+  filter: brightness(0);
+}
+
+.others {
+  margin-top: var(--space-6);
   color: var(--text-muted);
 }
 
-.list li:not(:last-child)::after {
-  content: '·';
-  margin-inline: 0.7rem;
-  color: var(--accent);
+@media (max-width: 1000px) {
+  .list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
 }
 
-/* "View more" for the brand group only; the platform group is short enough to show in full. */
-.more {
-  margin-top: 0.6rem;
-}
+@media (max-width: 560px) {
+  .list {
+    gap: var(--space-3);
+  }
 
-.more summary {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 500;
-  color: var(--accent);
-}
+  .list a {
+    height: 84px;
+    padding: var(--space-2);
+  }
 
-/* Same left indent as the summary's own text (icon width + gap), and no extra margin on top of the
-   summary's own padding — matches the density of the rest of the section. */
-.more .list {
-  margin-top: 0;
-  padding: 0 1rem 0.85rem 2.2rem;
+  .badge {
+    height: 62px;
+  }
 }

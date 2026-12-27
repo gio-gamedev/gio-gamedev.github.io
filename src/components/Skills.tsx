@@ -6,7 +6,7 @@ import { Section } from './Section';
 import styles from './Skills.module.css';
 
 /**
- * Six blocks a reader can take one at a time instead of two dense columns: what I test, how I plan
+ * Eight short blocks a reader can take one at a time: what I test, how I plan
  * and release it, the technical side, the tools, the platforms and the background behind it.
  * Market-standard names, no levels or ratings.
  */
@@ -14,12 +14,12 @@ export function Skills() {
   const { t } = useLang();
 
   return (
-    <Section id="skills" title={t(ui.sections.skills)} subtitle={t(ui.sections.skillsSubtitle)}>
+    <Section id="skills" title={t(ui.sections.skills)}>
       <ul className={styles.grid}>
         {skills.map((group) => (
-          <li key={group.title.en} className={styles.group}>
+          <li key={group.title.en} className="box">
             <h3 className={styles.groupTitle}>{t(group.title)}</h3>
-            <ul className={styles.chips}>
+            <ul className={styles.items}>
               {t(group.items).map((item) => (
                 <li key={item}>
                   <Abbr text={item} />

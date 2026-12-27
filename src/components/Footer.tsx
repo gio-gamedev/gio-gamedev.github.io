@@ -1,5 +1,5 @@
 import { monthYear } from '../content/dates';
-import { profile } from '../content/profile';
+import { identity } from '../content/identity';
 import { buildYear } from '../content/stats';
 import type { Lang } from '../content/types';
 import { ui } from '../content/ui';
@@ -22,10 +22,10 @@ export function Footer() {
     <footer className={styles.footer}>
       <div className={`container ${styles.inner}`}>
         <p>
-          © {buildYear} {profile.name}
+          © {buildYear} {identity.name}
         </p>
         <p>
-          <time dateTime={buildDay}>{t(ui.footer.updated)(dayLabel(lang))}</time> · {t(ui.footer.built)}
+          <time dateTime={buildDay}>{t(ui.footer.updated)(dayLabel(lang))}</time>
         </p>
       </div>
     </footer>

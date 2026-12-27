@@ -112,14 +112,13 @@ export const formatReach = (r: Reach, lang: Lang) => `${reachValue(r, lang)} ${r
 export const formatReachList = (list: Reach[] | undefined, lang: Lang) =>
   (list ?? []).map((r) => formatReach(r, lang)).join(' · ');
 
-const checkedLabel = (lang: Lang) =>
-  lang === 'pt' ? monthYear(REACH_CHECKED, 'pt').replace(' ', '/') : monthYear(REACH_CHECKED, 'en');
+const checkedLabel = (lang: Lang) => monthYear(REACH_CHECKED, lang);
 
 /** "Roblox, Sep 2026" / "fortnite.gg, set/2026". */
 export function reachSourceShort(list: Reach[] | undefined, lang: Lang): string {
   if (!list?.length) return '';
   const names = [...new Set(list.map((r) => r.source))].map((source) => reachSourceLabel[source][lang]);
-  return `${names.join(lang === 'pt' ? ' e ' : ' and ')}, ${checkedLabel(lang)}`;
+  return `${new Intl.ListFormat(lang === 'pt' ? 'pt-BR' : 'en').format(names)}, ${checkedLabel(lang)}`;
 }
 
 /** "Source: Roblox, Sep 2026" / "Fontes: … e fortnite.gg, set/2026". */

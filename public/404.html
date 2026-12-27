@@ -7,9 +7,8 @@
     <title>Page not found — Giovanni S. Mariano</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script>
-      // The site has four real pages: / and /projects/ in English, /pt/ and /pt/projetos/ in
-      // Portuguese. A mistyped address that clearly means one of them goes there instead of showing
-      // this page (scripts/prerender.mjs already writes the common ones as redirect pages).
+      // The main pages are / and /projects/ in English, and /pt/ and /pt/projetos/ in Portuguese.
+      // A mistyped address that clearly means one of them goes there instead of showing this page (scripts/prerender.mjs already writes the common ones as redirect pages).
       (function () {
         var path = location.pathname.toLowerCase().replace(/\/index\.html$/, '/');
         if (path.charAt(path.length - 1) !== '/') path += '/';
@@ -27,23 +26,21 @@
     </script>
     <style>
       :root {
-        color-scheme: dark;
-        --bg: #0f0e17;
-        --text: #eeedf7;
-        --muted: #b4b1cb;
-        --border: #433e68;
-        --accent: #9d8cff;
-        --on-accent: #0f0e17;
+        color-scheme: light;
+        --bg: #f5f7fa;
+        --text: #1f2736;
+        --muted: #465064;
+        --border: #7f8798;
+        --accent: #1d4fd7;
+        --on-accent: #ffffff;
       }
-      @media (prefers-color-scheme: light) {
+      @media (prefers-color-scheme: dark) {
         :root {
-          color-scheme: light;
-          --bg: #f6f5fb;
-          --text: #17151f;
-          --muted: #4a4661;
-          --border: #c4c0d8;
-          --accent: #5b47d6;
-          --on-accent: #ffffff;
+          color-scheme: dark;
+          --bg: #14171e;
+          --text: #e6e9ef;
+          --muted: #bcc3d0;
+          --border: #78819a;
         }
       }
       body {
@@ -60,10 +57,8 @@
       }
       .code {
         margin: 0;
-        font-family: Consolas, ui-monospace, monospace;
-        font-size: 0.85rem;
-        letter-spacing: 0.1em;
-        color: var(--accent);
+        font-weight: 600;
+        color: var(--muted);
       }
       h1 {
         margin: 0.6rem 0 0.9rem;
@@ -84,7 +79,7 @@
         display: inline-block;
         padding: 0.7rem 1.1rem;
         border: 1px solid var(--border);
-        border-radius: 8px;
+        border-radius: 4px;
         color: var(--text);
         font-weight: 600;
         text-decoration: none;
@@ -95,21 +90,21 @@
         color: var(--on-accent);
       }
       a:focus-visible {
-        outline: 2px solid var(--accent);
+        outline: 2px solid var(--text);
         outline-offset: 3px;
       }
     </style>
   </head>
   <body>
     <main>
-      <p class="code">QA-404 · SEVERITY: LOW · PAGE NOT FOUND</p>
+      <p class="code">404</p>
       <h1>This page doesn't exist.</h1>
       <p lang="pt-BR">Esta página não existe.</p>
       <div class="links">
         <a class="primary" href="/">Go to the portfolio</a>
         <a href="/pt/" lang="pt-BR">Ir para o portfólio</a>
-        <a href="/projects/">Game QA catalog</a>
-        <a href="/pt/projetos/" lang="pt-BR">Catálogo de jogos</a>
+        <a href="/projects/">Projects</a>
+        <a href="/pt/projetos/" lang="pt-BR">Projetos</a>
       </div>
     </main>
   </body>

@@ -1,93 +1,98 @@
+/* The closing band: dark in both themes, with the email as the one blue button. */
 .section {
-  padding-block: clamp(48px, 7vw, 88px);
+  padding-block: var(--section-pad);
+  background: light-dark(#1e2738, #0f1218);
+  color: #fff;
 }
 
-/* A plain closing block: a rule at the top, two columns, no panel inside a panel. */
+.section :global(.btn-ghost) {
+  border-color: rgb(255 255 255 / 0.5);
+  background: none;
+  color: #fff;
+}
+
+.section :global(.btn-ghost):hover {
+  border-color: #fff;
+  background: #fff;
+  color: #1f2736;
+}
+
+.section :focus-visible {
+  outline-color: #fff;
+}
+
 .panel {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  gap: clamp(24px, 4vw, 56px);
-  align-items: start;
-  padding-top: clamp(20px, 3vw, 32px);
-  border-top: 2px solid var(--accent-line);
+  grid-template-columns: var(--label-content);
+  gap: var(--space-8) var(--gap);
 }
 
 .title {
-  font-size: clamp(1.9rem, 4.6vw, 3rem);
-  text-transform: uppercase;
+  font-size: var(--fs-title);
 }
 
 .text {
-  max-width: 52ch;
+  max-width: 48ch;
+  text-wrap: balance;
   margin-top: var(--space-3);
-  color: var(--text-muted);
+  font-size: 1.125rem;
 }
 
-.actions {
+.actions,
+.downloads {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
   margin-top: var(--space-6);
 }
 
-.actions a,
-.actions button,
-.downloads a {
-  text-transform: none;
-  letter-spacing: 0.01em;
-  overflow-wrap: anywhere;
+/* The email on its own row, then LinkedIn and Discord side by side where they fit. */
+.actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  max-width: 640px;
 }
 
-.side {
-  padding-top: var(--space-2);
+.actions > :first-child {
+  grid-column: 1 / -1;
 }
 
 .facts {
   display: grid;
-  gap: var(--space-3);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6) var(--gap);
   margin: 0;
 }
 
-.facts dt {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-dim);
+.facts dt,
+.resumeLabel {
+  font-weight: 700;
 }
 
 .facts dd {
-  margin: 0.1rem 0 0;
-  font-size: 0.93rem;
-  color: var(--text);
+  margin: var(--space-1) 0 0;
 }
 
 .resumeLabel {
-  margin-top: var(--space-5);
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--border);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-dim);
+  margin-top: var(--space-6);
 }
 
 .downloads {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-top: var(--space-2);
+  margin-top: var(--space-3);
 }
 
-.downloads a {
-  min-height: 40px;
-  padding: 0.5rem 0.9rem;
-  font-size: 0.86rem;
-}
-
-@media (max-width: 860px) {
+@media (max-width: 1000px) {
   .panel {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .section :global(.btn) {
+    width: 100%;
   }
 }

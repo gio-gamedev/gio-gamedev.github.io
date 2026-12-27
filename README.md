@@ -28,23 +28,30 @@ npm run test:e2e       # Playwright + axe no build (rode npm run build antes)
 
    O código de cada página fica em `src/pages/` e é carregado sob demanda (`src/main.tsx`): a home não baixa o código do catálogo e vice-versa. Como a página já vem pré-renderizada, o HTML traz um `modulepreload` do próprio pedaço, para a hidratação não esperar uma segunda ida ao servidor. O CSS continua em um arquivo só (`cssCodeSplit: false`), embutido em todas as páginas.
 4. `scripts/prerender.mjs` escreve:
-   - as páginas completas por idioma: `/`, `/pt/`, `/projects/` e `/pt/projetos/`;
+   - as páginas completas por idioma (veja "Rotas");
    - `resume.json`, `llms.txt` e `sitemap.xml`;
    - páginas de redirecionamento para os endereços que as pessoas digitam à mão (veja "Rotas").
 
    O CSS vai embutido no HTML e as fontes do topo têm preload.
 5. `scripts/check-colors.mjs` falha o build se aparecer qualquer cor verde. É uma regra de design do site.
 
+Antes de publicar, rode também `npm run lint` (oxlint, sem avisos). O GitHub Actions roda o mesmo comando.
+
+## Visual
+
+Fundo cinza bem claro, cartões brancos (classe `.box`), texto cinza-escuro e um azul; o resto da cor vem das capas dos jogos. As cores, os espaços e as fontes (Saira Semi Condensed nos títulos, Figtree no texto) são variáveis em `src/styles/global.css`. Todas as seções usam a mesma grade de três colunas (`--thirds`, `--label-content` e `--content-side`) e toda capa aparece em 16:9; o ponto de corte de cada uma fica em `src/components/Cover.tsx`.
+
 ## Rotas
 
-O site tem quatro páginas de verdade. O inglês fica na raiz; não existe `/en/`.
+O site tem duas páginas públicas em cada idioma, mais o Processo de QA, escondido enquanto é revisto (`showPractice` em `vite.config.ts` e `SHOW_PRACTICE` em `tests/smoke.spec.ts`). Escondido, ele só abre no `npm run dev`, pelo endereço. O inglês fica na raiz; não existe `/en/`.
 
 | Página | Inglês | Português |
 |---|---|---|
 | Home | `/` | `/pt/` |
-| Catálogo | `/projects/` | `/pt/projetos/` |
+| Projetos | `/projects/` | `/pt/projetos/` |
+| Processo de QA | `/qa-process/` | `/pt/processo-de-qa/` |
 
-O GitHub Pages não tem regra de redirecionamento, então o build gera páginas que encaminham (com `?busca` e `#âncora`) e ficam fora da busca: `/en/`, `/en/projects/`, `/pt/projects/`, `/projetos/` e `/pt-br/`. Qualquer outro endereço cai em `public/404.html`, que encaminha as variantes óbvias e, se não reconhecer, mostra os links das quatro páginas.
+O GitHub Pages não tem regra de redirecionamento, então o build gera páginas que encaminham (com `?busca` e `#âncora`) e ficam fora da busca: `/en/`, `/en/projects/`, `/pt/projects/`, `/projetos/` e `/pt-br/`. Qualquer outro endereço cai em `public/404.html`, que encaminha as variantes óbvias e, se não reconhecer, mostra os links das páginas principais.
 
 ## Editar o conteúdo
 
@@ -52,12 +59,18 @@ Todo o texto fica em `src/content/`, separado dos componentes. Cada texto traduz
 
 | Arquivo | O que tem |
 |---|---|
-| `profile.ts` | Nome, título, resumo, experiência (cada bullet abre com o assunto em `**negrito**`), competências, prêmio (com fotos), depoimento, formação, EF SET e certificados |
+| `identity.ts` | Nome, título, contatos, links e caminho do currículo (usados no cabeçalho e no rodapé de todas as páginas) |
+| `profile.ts` | Resumo, experiência (cada bullet abre com o assunto em `**negrito**`), competências, prêmio (com fotos), depoimento, formação, EF SET e certificados |
 | `projects.ts` | O catálogo, os destaques (contexto, contribuição, escopo completo e página pública), as categorias e o escopo típico de QA de cada uma |
-| `covers.ts` | Gerado: larguras reais e enquadramento de cada capa em `public/covers/` |
+| `covers.ts` | Gerado: larguras reais de cada capa em `public/covers/` |
 | `reach.ts` | Números públicos por projeto, com fonte e mês da consulta |
-| `ui.ts` | Rótulos da interface e meta tags |
+| `player.ts` | O bloco "Repertório de jogos", no fim da home: o que está jogando agora, favoritos e plataformas |
+| `practice.ts` | Página "Processo de QA", um bloco por assunto. Os rascunhos só aparecem em `npm run dev` e `npm run build:drafts`, nunca no build normal |
+| `ui.ts` | Rótulos da interface |
+| `meta.ts` | Título e descrição de cada página, para a busca e o compartilhamento |
 | `stats.ts` | Anos de experiência, calculados pela data do build |
+
+A página mostra o resumo de cada item e o detalhe abre em um popup (`src/components/Popup.tsx`). O texto do popup vai sempre no HTML, para buscadores, IAs e impressão.
 
 O site, o `resume.json` e o `llms.txt` saem do mesmo conteúdo (`src/content/`). O currículo em PDF **não** — é um arquivo pronto, mantido à mão fora do build.
 
@@ -73,7 +86,7 @@ Os nomes de arquivo têm espaços de propósito (são os nomes que Giovanni já 
 
 Um número só, em todo lugar: o total de títulos, os jogos e as aplicações saem de `projects.ts` e alimentam o hero, o catálogo e a imagem de compartilhamento. Como o `og.html` é HTML puro e não consegue importar o conteúdo, o build escreve `scripts/og-data.json` e o `npm run og` preenche os números ali.
 
-O escopo típico de QA é escrito uma vez por categoria (`categoryScope`). Cada título só carrega um tipo de teste além dessa lista quando isso é confirmado para ele, e o catálogo mostra a diferença como badge — junto com `Marca / IP` e `LiveOps`, que são declarados por título.
+O escopo típico de QA é escrito uma vez por categoria (`categoryScope`) e aparece ao lado dos jogos de cada plataforma. Cada título só carrega um tipo de teste além dessa lista quando isso é confirmado para ele. `Branded IP` e `LiveOps` são declarados por título.
 
 Regras de conteúdo:
 

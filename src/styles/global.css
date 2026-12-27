@@ -1,120 +1,82 @@
 /*
- * Design tokens. Dark is the default; light applies via data-theme (set before first paint in
- * index.html) or, without JavaScript, via the system setting. No green anywhere: action color is
- * violet, highlights are amber. scripts/check-colors.mjs fails the build if a green hue slips in.
+ * Design tokens. A soft grey page with white cards, a softened near-black for text and one blue, kept for the job
+ * title, the current page and what can be clicked; the game covers bring the rest of the color. Light and
+ * dark apply via data-theme (set before first paint in index.html) or, without JavaScript, via the
+ * system setting. No green anywhere: scripts/check-colors.mjs fails the build if one slips in.
  */
 :root,
-:root[data-theme='dark'] {
-  color-scheme: dark;
-
-  --bg: #0f0e17;
-  --bg-elev: #141224;
-  --surface: #18162a;
-  --surface-2: #211e38;
-  --border: #2d2a47;
-  --border-strong: #433e68;
-
-  --text: #eeedf7;
-  --text-muted: #b4b1cb;
-  /* ≥ 4.5:1 on --surface for small text (WCAG AA). */
-  --text-dim: #9591b0;
-
-  --accent: #9d8cff;
-  --accent-strong: #c3b8ff;
-  --on-accent: #0f0e17;
-
-  --highlight: #ffb547;
-  --highlight-text: #ffc978;
-
-  --red: #ff8a8a;
-  --violet: #b8a8ff;
-  --blue: #7cb6ff;
-  --amber: #ffc46b;
-  --slate: #aab4c8;
-  --yellow: #f5dc6b;
-  --pink: #ff94d6;
-
-  --grid-line: rgb(255 255 255 / 0.03);
-  --shadow: 0 14px 40px rgb(0 0 0 / 0.4);
-}
-
 :root[data-theme='light'] {
   color-scheme: light;
 
-  --bg: #f6f5fb;
-  --bg-elev: #fbfaff;
+  --bg: #f5f7fa;
+  --bg-elev: #ebeff5;
   --surface: #ffffff;
-  --surface-2: #efedf7;
-  --border: #dedbeb;
-  --border-strong: #c4c0d8;
+  --surface-2: #e4e8f0;
+  --border: #dce1ea;
+  --border-strong: #7f8798;
 
-  --text: #17151f;
-  --text-muted: #4a4661;
-  --text-dim: #625e7a;
+  --text: #1f2736;
+  --text-muted: #465064;
+  --text-dim: #586174;
 
-  --accent: #5b47d6;
-  --accent-strong: #4432b8;
-  --on-accent: #ffffff;
+  /* Blue for links and small text; `--brand` is the solid blue behind white text, in both themes. */
+  --accent: #1d4fd7;
+  --accent-strong: #163ca6;
+  --tint: #e6edfc;
+}
 
-  --highlight: #f59e0b;
-  --highlight-text: #b45309;
+:root[data-theme='dark'] {
+  color-scheme: dark;
 
-  --red: #b91c1c;
-  --violet: #6d28d9;
-  --blue: #1d4ed8;
-  --amber: #b45309;
-  --slate: #475569;
-  --yellow: #a16207;
-  --pink: #be185d;
+  --bg: #14171e;
+  --bg-elev: #191d26;
+  --surface: #1f242f;
+  --surface-2: #2a303d;
+  --border: #323a49;
+  --border-strong: #78819a;
 
-  --grid-line: rgb(23 21 31 / 0.045);
-  --shadow: 0 14px 40px rgb(23 21 31 / 0.12);
+  --text: #e6e9ef;
+  --text-muted: #bcc3d0;
+  --text-dim: #a0a8b8;
+
+  --accent: #8fb0ff;
+  --accent-strong: #b3c9ff;
+  --tint: #26314d;
 }
 
 /* Without JavaScript the inline script can't set data-theme; follow the system instead. */
-@media (prefers-color-scheme: light) {
+@media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    color-scheme: light;
-    --bg: #f6f5fb;
-    --bg-elev: #fbfaff;
-    --surface: #ffffff;
-    --surface-2: #efedf7;
-    --border: #dedbeb;
-    --border-strong: #c4c0d8;
-    --text: #17151f;
-    --text-muted: #4a4661;
-    --text-dim: #625e7a;
-    --accent: #5b47d6;
-    --accent-strong: #4432b8;
-    --on-accent: #ffffff;
-    --highlight: #f59e0b;
-    --highlight-text: #b45309;
-    --red: #b91c1c;
-    --violet: #6d28d9;
-    --blue: #1d4ed8;
-    --amber: #b45309;
-    --slate: #475569;
-    --yellow: #a16207;
-  --pink: #be185d;
-    --grid-line: rgb(23 21 31 / 0.045);
-    --shadow: 0 14px 40px rgb(23 21 31 / 0.12);
+    color-scheme: dark;
+
+    --bg: #14171e;
+    --bg-elev: #191d26;
+    --surface: #1f242f;
+    --surface-2: #2a303d;
+    --border: #323a49;
+    --border-strong: #78819a;
+
+    --text: #e6e9ef;
+    --text-muted: #bcc3d0;
+    --text-dim: #a0a8b8;
+
+    --accent: #8fb0ff;
+    --accent-strong: #b3c9ff;
+    --tint: #26314d;
   }
 }
 
-/* Derived tokens: computed from the theme values above, so they follow the active theme. */
 :root {
-  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
-  --accent-line: color-mix(in srgb, var(--accent) 42%, transparent);
-  --highlight-soft: color-mix(in srgb, var(--highlight) 11%, transparent);
-  --highlight-line: color-mix(in srgb, var(--highlight) 45%, transparent);
-  --header-bg: color-mix(in srgb, var(--bg) 86%, transparent);
+  --brand: #1d4fd7;
+  --brand-strong: #163ca6;
+  --on-brand: #ffffff;
+  --shadow: 0 14px 40px rgb(0 0 0 / 0.28);
 
   /* Self-hosted via Fontsource (imported in main.tsx). */
-  --font-display: 'Chakra Petch', 'Segoe UI', system-ui, sans-serif;
-  --font-body: 'Inter Variable', 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', 'Cascadia Code', ui-monospace, Consolas, monospace;
+  --font-display: 'Saira Semi Condensed', 'Arial Narrow', system-ui, sans-serif;
+  --font-body: 'Figtree Variable', 'Figtree', 'Segoe UI', system-ui, -apple-system, sans-serif;
 
-  /* Spacing scale (4 and 8 px steps), shared by every section. */
+  /* Spacing scale, shared by every section. */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -125,13 +87,31 @@
   --space-8: 40px;
   --space-9: 56px;
 
-  --radius: 14px;
-  --radius-sm: 8px;
-  /* Wide enough for 3 project cards and a 5-column catalog on large screens; running text keeps
-     its own measure (about 65 characters per line) inside it. */
-  --container: 80rem;
-  --gutter: clamp(16px, 4vw, 32px);
-  --header-h: 64px;
+  --radius: 8px;
+  --radius-sm: 6px;
+  --container: 90rem;
+  --gutter: clamp(20px, 5.6vw, 80px);
+  --card-pad: clamp(22px, 2.3vw, 36px);
+  /* Above and below every section, and between its title and its content. */
+  --section-pad: clamp(56px, 6.6vw, 104px);
+  --title-gap: clamp(24px, 2.8vw, 44px);
+
+  /*
+   * One grid for every section: three equal columns with the same gap. A section uses one per item,
+   * or a label in the first and the content across the other two, so the columns always line up.
+   */
+  --gap: clamp(20px, 2.3vw, 36px);
+  --thirds: repeat(3, minmax(0, 1fr));
+  --label-content: minmax(0, 1fr) calc((100% - 2 * var(--gap)) / 3 * 2 + var(--gap));
+  --content-side: calc((100% - 2 * var(--gap)) / 3 * 2 + var(--gap)) minmax(0, 1fr);
+
+  /* Type scale: page and section titles, block titles, item titles, body (17px) and small. */
+  --fs-title: clamp(1.75rem, 2.7vw, 2.4rem);
+  --fs-block: clamp(1.4rem, 2vw, 1.75rem);
+  --fs-item: 1.4rem;
+  --fs-label: 1.25rem;
+  --fs-small: 0.95rem;
+  --header-h: 68px;
 }
 
 *,
@@ -162,34 +142,15 @@ html {
 }
 
 body {
-  position: relative;
   margin: 0;
   min-height: 100vh;
-  background-color: var(--bg);
-  background-image:
-    radial-gradient(1000px 520px at 85% -120px, color-mix(in srgb, var(--accent) 13%, transparent), transparent 70%),
-    radial-gradient(800px 480px at -10% 12%, color-mix(in srgb, var(--highlight) 6%, transparent), transparent 70%);
+  overflow-x: clip;
+  background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
-  font-size: 1rem;
+  font-size: 1.0625rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-}
-
-/* The grid only behind the top of the page; it fades out before the long text sections. */
-body::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: -1;
-  height: 960px;
-  background-image:
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 48px 48px;
-  -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent);
-  mask-image: linear-gradient(to bottom, #000 30%, transparent);
-  pointer-events: none;
 }
 
 img {
@@ -202,8 +163,10 @@ h2,
 h3,
 h4 {
   font-family: var(--font-display);
-  line-height: 1.15;
+  font-weight: 700;
+  line-height: 1.12;
   margin: 0;
+  text-wrap: balance;
 }
 
 p {
@@ -233,8 +196,8 @@ ol {
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--brand);
+  color: var(--on-brand);
 }
 
 :focus-visible {
@@ -248,6 +211,14 @@ ol {
   max-width: var(--container);
   margin-inline: auto;
   padding-inline: var(--gutter);
+}
+
+/* A white card on the grey page: one subject each, so nothing needs a line to be told apart. */
+.box {
+  padding: var(--card-pad);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
 }
 
 .sr-only {
@@ -269,8 +240,8 @@ ol {
   z-index: 100;
   padding: 0.6rem 1rem;
   border-radius: var(--radius-sm);
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--brand);
+  color: var(--on-brand);
   font-weight: 600;
   transform: translateY(-160%);
   transition: transform 0.15s ease;
@@ -278,7 +249,11 @@ ol {
 
 .skip-link:focus {
   transform: none;
-  color: var(--on-accent);
+  color: var(--on-brand);
+}
+
+ul {
+  list-style-type: disc;
 }
 
 /* Buttons */
@@ -287,62 +262,108 @@ ol {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-height: 44px;
-  padding: 0.65rem 1.2rem;
-  border-radius: var(--radius-sm);
-  border: 1px solid transparent;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 0.95rem;
-  letter-spacing: 0.04em;
+  min-height: 48px;
+  padding: 0.6rem 1.35rem;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
   text-decoration: none;
   cursor: pointer;
   transition:
     background-color 0.15s ease,
     border-color 0.15s ease,
-    color 0.15s ease,
-    box-shadow 0.15s ease;
+    color 0.15s ease;
 }
 
 .btn-primary {
-  background: var(--accent);
-  color: var(--on-accent);
-  box-shadow: 0 8px 28px color-mix(in srgb, var(--accent) 28%, transparent);
+  background: var(--brand);
+  color: var(--on-brand);
 }
 
 .btn-primary:hover {
-  background: var(--accent-strong);
-  color: var(--on-accent);
+  background: var(--brand-strong);
+  color: var(--on-brand);
 }
 
 .btn-ghost {
-  background: transparent;
   border-color: var(--border-strong);
+  background: var(--surface);
   color: var(--text);
 }
 
 .btn-ghost:hover {
-  border-color: var(--accent-line);
+  border-color: var(--accent);
+  background: var(--tint);
+  color: var(--accent-strong);
+}
+
+/* Buttons that open a dialog with the details (see Popup.tsx) */
+.popup-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
   color: var(--accent);
-  background: var(--accent-soft);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.popup-link:hover {
+  color: var(--accent-strong);
+}
+
+.popup-tile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.popup-tile svg {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.popup-tile:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 /* Native <details> disclosure used across sections */
 .disclosure {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--bg-elev);
+  border-top: 1px solid var(--border);
 }
 
 .disclosure > summary {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  padding: 0.85rem 1rem;
+  min-height: 48px;
+  padding: 0.6rem 0;
   cursor: pointer;
   list-style: none;
-  font-weight: 500;
-  color: var(--text-muted);
+  font-weight: 600;
+  color: var(--text);
 }
 
 .disclosure > summary::-webkit-details-marker {
@@ -351,8 +372,7 @@ ol {
 
 .disclosure > summary::before {
   content: '+';
-  font-family: var(--font-mono);
-  color: var(--accent);
+  color: var(--text-dim);
   width: 1ch;
 }
 
@@ -361,11 +381,11 @@ ol {
 }
 
 .disclosure > summary:hover {
-  color: var(--text);
+  color: var(--accent);
 }
 
 .disclosure-body {
-  padding: 0 1rem 1rem 2.2rem;
+  padding: 0 0 1rem 1.6rem;
   color: var(--text-muted);
 }
 
@@ -374,28 +394,21 @@ ol {
   :root,
   :root[data-theme] {
     color-scheme: light;
-    --bg: #fff;
-    --bg-elev: #fff;
-    --surface: #fff;
-    --surface-2: #f2f1f7;
-    --border: #d4d1e2;
-    --border-strong: #a8a3c0;
-    --text: #17151f;
-    --text-muted: #3b384d;
-    --text-dim: #555170;
-    --accent: #4432b8;
-    --accent-strong: #33248f;
-    --on-accent: #fff;
-    --highlight: #b45309;
-    --highlight-text: #92400e;
-    --red: #b91c1c;
-    --violet: #6d28d9;
-    --blue: #1d4ed8;
-    --amber: #b45309;
-    --slate: #475569;
-    --yellow: #a16207;
-  --pink: #be185d;
-    --grid-line: transparent;
+    --bg: #ffffff;
+    --bg-elev: #ebeff5;
+    --surface: #ffffff;
+    --surface-2: #e4e8f0;
+    --border: #dce1ea;
+    --border-strong: #7f8798;
+
+    --text: #1f2736;
+    --text-muted: #465064;
+    --text-dim: #586174;
+
+    /* Blue for links and small text; `--brand` is the solid blue behind white text, in both themes. */
+    --accent: #1d4fd7;
+    --accent-strong: #163ca6;
+    --tint: #e6edfc;
   }
 
   body {
@@ -416,6 +429,26 @@ ol {
 
   main section {
     padding-block: 14pt !important;
+  }
+
+  /* The details that open in dialogs are part of the page on paper. */
+  dialog[data-variant='text'] {
+    display: block !important;
+    position: static !important;
+    width: auto !important;
+    max-height: none !important;
+    border: 0 !important;
+  }
+
+  dialog[data-variant='text'] * {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  dialog button,
+  .popup-link,
+  .popup-tile {
+    display: none !important;
   }
 
   article,

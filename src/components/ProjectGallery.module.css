@@ -1,250 +1,107 @@
-.back {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  min-height: 36px;
-  margin-bottom: var(--space-4);
-  font-size: 0.92rem;
-  font-weight: 500;
-  text-decoration: none;
-}
-
-.back svg {
-  transform: rotate(180deg);
-}
-
-.back:hover {
-  text-decoration: underline;
-}
-
-/* Search and filters stay reachable while scrolling the long list. */
+/* The platform filter stays in reach while scrolling. */
 .toolbar {
   position: sticky;
   top: var(--header-h);
   z-index: 20;
   margin-inline: calc(var(--gutter) * -1);
   padding: var(--space-3) var(--gutter);
-  border-bottom: 1px solid var(--border);
-  background: color-mix(in srgb, var(--bg) 94%, transparent);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  background: var(--bg);
 }
 
-.searchRow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3) var(--space-4);
+.list {
+  scroll-margin-top: calc(var(--header-h) + 60px);
 }
 
-.search {
-  position: relative;
-  display: flex;
-  flex: 1 1 260px;
-  align-items: center;
-}
-
-.search svg {
-  position: absolute;
-  left: 0.8rem;
-  color: var(--text-dim);
-  pointer-events: none;
-}
-
-.search input {
-  width: 100%;
-  min-height: 44px;
-  padding: 0.55rem 0.9rem 0.55rem 2.4rem;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-  color: var(--text);
-  font: inherit;
-  font-size: 0.95rem;
-}
-
-.search input::placeholder {
-  color: var(--text-dim);
-}
-
-.search input:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-.results {
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  color: var(--text-muted);
-  white-space: nowrap;
-}
-
-.clear {
-  min-height: 40px;
-  padding: 0.4rem 0.95rem;
-  border: 1px solid var(--border-strong);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--text);
-  font: inherit;
-  font-size: 0.86rem;
-  cursor: pointer;
-}
-
-.clear:hover:not(:disabled) {
-  border-color: var(--accent-line);
-  color: var(--accent);
-}
-
-.clear:disabled {
-  opacity: 0.55;
-  cursor: default;
-}
-
-.filtersWrap {
-  position: relative;
-  margin-top: var(--space-3);
-}
-
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-}
-
-.filter {
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  gap: 0.4rem;
-  min-height: 40px;
-  padding: 0.4rem 0.85rem;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--bg-elev);
-  color: var(--text-muted);
-  font: inherit;
-  font-size: 0.88rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition:
-    color 0.15s ease,
-    border-color 0.15s ease,
-    background-color 0.15s ease;
-}
-
-.filter:hover {
-  border-color: var(--border-strong);
-  color: var(--text);
-}
-
-.filter[aria-pressed='true'] {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--on-accent);
-}
-
-.filterCount {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-}
-
-.empty {
-  margin-top: var(--space-7);
-  padding: var(--space-6);
-  border: 1px dashed var(--border-strong);
-  border-radius: var(--radius);
-  color: var(--text-muted);
-  text-align: center;
-}
-
+/* What is tested on the platform, then its games: the grid of the other sections. */
 .group {
-  margin-top: clamp(32px, 5vw, 48px);
+  display: grid;
+  grid-template: 'about games' auto 'more games' 1fr / minmax(0, 3fr) minmax(0, 7fr);
+  gap: var(--space-5) var(--space-9);
+  margin-top: var(--gap);
 }
 
 .group[hidden] {
   display: none;
 }
 
-.groupHead {
-  display: flex;
-  align-items: baseline;
-  gap: 0.75rem;
-  padding-bottom: 0.4rem;
-  border-bottom: 3px solid var(--tone);
+.about {
+  grid-area: about;
+  color: var(--text-muted);
+}
+
+.about strong {
+  color: var(--text);
 }
 
 .groupTitle {
-  font-size: clamp(1.2rem, 2.6vw, 1.5rem);
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+  font-size: var(--fs-block);
+  color: var(--text);
 }
 
-.groupCount {
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
-  color: var(--text-muted);
-}
-
-.scope {
-  margin-top: 0.6rem;
-  font-size: 0.85rem;
-  color: var(--text-muted);
-}
-
-.scopeLabel {
-  margin-right: 0.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.73rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-dim);
-}
-
+.scope,
 .note {
-  max-width: 80ch;
-  margin-top: 0.4rem;
-  font-size: 0.88rem;
-  color: var(--text-muted);
+  max-width: 44ch;
+  margin-top: var(--space-4);
 }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
-  gap: var(--space-4);
-  margin-top: var(--space-4);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-area: games;
+  align-self: start;
+  gap: var(--space-7) var(--space-6);
   list-style: none;
 }
 
-.grid > li {
-  display: flex;
+/* One title alone: the cover and the text side by side, instead of an empty row. */
+.grid[data-count='4'] {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.grid[data-count='1'] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.grid[data-count='1'] .tile {
+  display: grid;
+  /* The cover has the size of the others and the text starts in the second column. */
+  grid-template-columns: calc((100% - 2 * var(--space-6)) / 3) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-6);
+}
+
+.grid[data-count='1'] .body {
+  padding-top: 0;
+}
+
+.context {
+  margin-block: var(--space-2);
+  color: var(--text-muted);
 }
 
 .grid > li[hidden] {
   display: none;
 }
 
-/* A tile is not a link as a whole (only its store links are), so it has no hover lift. */
 .tile {
   display: flex;
   flex-direction: column;
-  width: 100%;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-  overflow: hidden;
-  scroll-margin-top: 220px;
+  height: 100%;
+  border-radius: var(--radius);
+  scroll-margin-top: calc(var(--header-h) + 90px);
 }
 
+/* Reached from the brands on the home page. */
 .tile:target {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 2px var(--accent-line);
+  outline: 4px solid var(--accent);
+  outline-offset: 6px;
 }
 
 .media {
   position: relative;
   aspect-ratio: 16 / 9;
-  background: linear-gradient(135deg, var(--surface-2), var(--bg-elev));
+  border-radius: var(--radius);
+  background: var(--surface-2);
   overflow: hidden;
 }
 
@@ -252,172 +109,111 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 0.35rem;
-  padding: 0.75rem 0.85rem 0.85rem;
+  gap: var(--space-1);
+  padding-top: var(--space-3);
 }
 
 .name {
-  font-size: 1rem;
-  line-height: 1.25;
+  font-size: var(--fs-label);
+  line-height: 1.2;
 }
 
 .meta {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--text-dim);
-}
-
-/* What this title adds to the typical scope of its platform: a brand, LiveOps, an extra test type. */
-.badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem;
-  margin-top: 0.15rem;
-  list-style: none;
-}
-
-.badges li {
-  padding: 0.1rem 0.45rem;
-  border: 1px solid var(--tone, var(--border));
-  border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.03em;
+  font-size: var(--fs-small);
   color: var(--text-muted);
 }
 
-.reach {
-  font-size: 0.82rem;
-  color: var(--text-muted);
-}
-
-.reach strong {
-  font-weight: 600;
+.meta strong {
   color: var(--text);
 }
 
-.source {
-  font-size: 0.72rem;
-  color: var(--text-dim);
-}
-
-.status {
-  font-size: 0.82rem;
-  color: var(--text-muted);
-}
-
+/* At the bottom, so the links line up across a row. */
 .links {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.15rem 0.9rem;
   margin-top: auto;
-  padding-top: 0.3rem;
-  font-size: 0.84rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-4);
+  font-size: var(--fs-small);
 }
 
-.links a {
+.links a,
+.links > button {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  min-height: 28px;
-  font-weight: 500;
-  text-decoration: none;
+  min-height: 36px;
+}
+
+.links a {
+  color: var(--text);
+  font-weight: 600;
 }
 
 .links a:hover {
-  text-decoration: underline;
+  color: var(--accent);
 }
 
-.footnote {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.45rem;
-  max-width: 80ch;
-  margin-top: var(--space-8);
-  font-size: 0.82rem;
+.more {
+  grid-area: more;
+  place-self: start;
+  min-height: 44px;
+}
+
+.source {
+  margin-top: var(--space-5);
+  font-size: var(--fs-small);
   color: var(--text-dim);
 }
 
-.footnote div {
-  display: grid;
-  gap: var(--space-1);
-}
-
-.footnote svg {
-  flex-shrink: 0;
-  margin-top: 0.2rem;
-}
-
-/* Only on phones, once the toolbar has scrolled away (hidden otherwise). */
-.toSearch {
-  display: none;
-}
-
-/* Phones: the toolbar scrolls away (a sticky one would take a third of the screen) and a button
-   brings it back; filters sit on one line that visibly scrolls (the last chip fades at the edge);
-   tiles become a compact list with a square thumbnail. */
-@media (max-width: 640px) {
-  .toolbar {
-    position: static;
-    border-bottom: 0;
-    background: transparent;
-    backdrop-filter: none;
+@media (max-width: 1000px) {
+  .group {
+    grid-template: 'about' auto 'games' auto 'more' auto / minmax(0, 1fr);
   }
 
-  .filters {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    padding-bottom: 0.4rem;
-    padding-right: 2.5rem;
-    scroll-snap-type: x proximity;
-    scrollbar-width: thin;
-    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent);
-    mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent);
+  .grid[data-count='4'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .filter {
-    scroll-snap-align: start;
-  }
-
-  .toSearch:not([hidden]) {
-    position: fixed;
-    right: 16px;
-    bottom: 16px;
-    z-index: 30;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    min-height: 48px;
-    padding: 0 1.1rem;
-    border: 0;
-    border-radius: 999px;
-    background: var(--accent);
-    color: var(--on-accent);
-    font: inherit;
-    font-weight: 600;
-    box-shadow: var(--shadow);
-    cursor: pointer;
+  .scope,
+  .note {
+    max-width: 70ch;
   }
 }
 
+/* Phones: one line of filters that slides sideways, and the games as a compact list. */
 @media (max-width: 560px) {
-  .grid {
-    grid-template-columns: 1fr;
-    gap: var(--space-2);
+  .toolbar {
+    padding-inline: 0;
   }
 
-  .tile {
-    flex-direction: row;
+  .toolbar fieldset {
+    flex-wrap: nowrap;
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    scrollbar-width: none;
   }
 
-  .media {
-    flex: 0 0 88px;
-    width: 88px;
-    min-height: 88px;
-    aspect-ratio: auto;
+  .grid,
+  .grid[data-count='4'] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+
+  .tile,
+  .grid[data-count='1'] .tile {
+    display: grid;
+    grid-template-columns: 38% minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-4);
+    height: auto;
   }
 
   .body {
-    padding: 0.6rem 0.75rem;
+    padding-top: 0;
+  }
+
+  .more {
+    width: 100%;
   }
 }

@@ -1,142 +1,105 @@
-/* One column, with the measure kept readable on wide screens. */
-.layout {
+/* The current role takes the whole row; the shorter ones share the next. */
+.cards {
   display: grid;
-  gap: clamp(36px, 5vw, 56px);
-  max-width: 68rem;
-}
-
-.timeline {
-  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
   list-style: none;
 }
 
-/* Entries separated by a rule instead of boxed in cards. */
-.job {
-  padding-block: clamp(20px, 3vw, 28px);
-  border-top: 1px solid var(--border);
+/* Everything starts at the same left edge; the button sits at the bottom, so it lines up across a row. */
+.card {
+  display: flex;
+  flex-direction: column;
 }
 
-.job:first-child {
-  padding-top: 0;
-  border-top: 0;
+.card:first-child {
+  grid-column: 1 / -1;
 }
 
 .period {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  letter-spacing: 0.04em;
+  font-size: var(--fs-small);
+  font-weight: 600;
   color: var(--text-dim);
 }
 
 .role {
-  margin-top: var(--space-2);
-  font-size: clamp(1.15rem, 2vw, 1.35rem);
+  margin-top: var(--space-3);
+  font-size: var(--fs-item);
 }
 
 .company {
-  color: var(--accent);
-}
-
-/* A bounded, temporary assignment inside the role — set apart from the bullets, not a new job. */
-.leadNote {
-  margin-top: var(--space-2);
-  padding: var(--space-3) var(--space-4);
-  border-left: 2px solid color-mix(in srgb, var(--yellow) 42%, transparent);
-  background: color-mix(in srgb, var(--yellow) 12%, transparent);
-  font-size: 0.88rem;
-  color: var(--text);
-}
-
-.leadNote strong {
-  color: var(--yellow);
-}
-
-.bullets {
-  display: grid;
-  gap: var(--space-3);
-  margin-top: var(--space-4);
-  padding-left: 1.05rem;
-  font-size: 0.94rem;
+  display: block;
+  margin-top: var(--space-1);
+  font-size: 0.8em;
   color: var(--text-muted);
 }
 
+.highlights {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+  padding-left: 1.1rem;
+  color: var(--text-muted);
+}
+
+.card:first-child .highlights {
+  /* The second column starts where the text of the card below it starts. */
+  grid-template-columns:
+    calc((100% + var(--gap) + 2 * var(--card-pad) + 2px + 1.1rem) / 2 - var(--space-7))
+    minmax(0, 1fr);
+  column-gap: var(--space-7);
+}
+
+.highlights li::marker,
 .bullets li::marker {
-  color: var(--accent);
+  color: var(--text-dim);
 }
 
-.bullets strong {
-  font-weight: 600;
-  color: var(--text);
+.open {
+  margin-block: auto -10px;
+  padding-top: var(--space-5);
 }
 
-.note {
-  margin-top: var(--space-4);
-  font-size: 0.9rem;
-  font-weight: 500;
+/* In the dialog */
+.bullets {
+  display: grid;
+  gap: var(--space-3);
+  padding-left: 1.1rem;
+  color: var(--text-muted);
+}
+
+.bullets strong,
+.meta strong {
   color: var(--text);
 }
 
 .meta {
-  margin-top: var(--space-4);
-  font-size: 0.84rem;
+  margin-top: var(--space-5);
   color: var(--text-muted);
 }
 
-.metaLabel {
-  margin-right: 0.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text-dim);
-}
-
-/* Earlier technology roles: collapsed, one line each. */
-.earlier {
-  margin-top: var(--space-6);
-}
-
-.compact {
-  list-style: none;
-  padding: 0 var(--space-4) var(--space-2);
-}
-
-.compactItem {
+.past {
   display: grid;
-  grid-template-columns: 140px minmax(0, 1fr);
-  gap: var(--space-5);
-  padding: var(--space-4) 0;
-  border-top: 1px solid var(--border);
+  gap: var(--space-6);
+  list-style: none;
 }
 
-.compactItem .period {
-  padding-top: 0.15rem;
-}
-
-.compactRole {
-  font-size: 1rem;
-}
-
-.compactText {
+.pastRole {
   margin-top: var(--space-1);
-  font-size: 0.9rem;
+  font-size: var(--fs-label);
+}
+
+.pastText {
+  margin-top: var(--space-2);
   color: var(--text-muted);
 }
 
-.compactTools {
-  margin-top: var(--space-1);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--text-dim);
-}
-
-@media (max-width: 720px) {
-  .compactItem {
-    grid-template-columns: 1fr;
-    gap: var(--space-2);
+@media (max-width: 1000px) {
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .compactItem .period {
-    padding-top: 0;
+  .card:first-child .highlights {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

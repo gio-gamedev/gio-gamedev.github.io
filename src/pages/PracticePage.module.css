@@ -1,0 +1,167 @@
+/* One row per subject: name, what it is, and what there is to open. */
+.area {
+  display: grid;
+  grid-template-columns: var(--thirds);
+  align-items: start;
+  gap: var(--space-3) var(--gap);
+  padding-block: var(--space-6);
+  border-top: 1px solid var(--border-strong);
+  scroll-margin-top: var(--header-h);
+}
+
+.area h2 {
+  font-size: var(--fs-item);
+  text-wrap: balance;
+}
+
+.summary {
+  color: var(--text-muted);
+}
+
+.tools {
+  margin-top: var(--space-2);
+  font-size: var(--fs-small);
+  color: var(--text-dim);
+}
+
+.open {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: var(--space-2) var(--gap);
+  padding-left: 1.1rem;
+  color: var(--text-muted);
+}
+
+.checks li::marker {
+  color: var(--text-dim);
+}
+
+/* In the dialogs */
+.sheet {
+  margin: 0;
+}
+
+.sheet > div {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: var(--space-1) var(--space-5);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--border);
+}
+
+.sheet > div:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.sheet dt {
+  font-weight: 700;
+}
+
+.sheet dd {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.sheet ol {
+  padding-left: 1.2rem;
+}
+
+.table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.table th,
+.table td {
+  padding: var(--space-4) var(--space-4) var(--space-4) 0;
+  border-top: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.table thead th {
+  padding-block: 0 var(--space-3);
+  border-top: 0;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--text-dim);
+}
+
+/* Three columns: the case name is short, so the steps get the room. */
+.table thead th:first-child:nth-last-child(3) {
+  width: 25%;
+}
+
+.table tbody th {
+  font-weight: 700;
+}
+
+.table td {
+  color: var(--text-muted);
+}
+
+.draft {
+  margin-top: var(--space-8);
+  padding: var(--space-3) var(--space-4);
+  border: 1px dashed var(--accent);
+  border-radius: var(--radius);
+  color: var(--accent);
+}
+
+@media (max-width: 860px) {
+  .area {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .sheet > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .table,
+  .table tbody,
+  .table tr,
+  .table tbody th,
+  .table td {
+    display: block;
+  }
+
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .table tr {
+    padding: var(--space-4) 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .table tbody th,
+  .table td {
+    padding: 0;
+    border: 0;
+  }
+
+  .table td {
+    margin-top: var(--space-2);
+  }
+
+  .table td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: var(--fs-small);
+    font-weight: 600;
+    color: var(--text-dim);
+  }
+}

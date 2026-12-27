@@ -1,235 +1,113 @@
-/* The event gallery on the left, the award itself on the right. */
 .grid {
   display: grid;
-  gap: clamp(28px, 4vw, 48px);
+  grid-template-columns: var(--thirds);
+  gap: var(--gap);
 }
 
-@media (min-width: 1000px) {
-  .grid {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    align-items: start;
-  }
-
-  .gallery {
-    grid-column: span 7;
-  }
-
-  .award {
-    grid-column: span 5;
-  }
-}
-
-.gallery {
+/* The award with its photo, two columns of three. */
+.prize {
   display: grid;
-  gap: var(--space-2);
-  margin: 0;
+  grid-column: span 2;
+  /* The text starts in the second of the three columns of the page. */
+  grid-template-columns: calc((100% + var(--gap)) / 2 + 1px) minmax(0, 1fr);
+  padding: 0;
+  overflow: hidden;
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
 }
 
 .award {
-  padding-top: var(--space-5);
-  border-top: 2px solid var(--highlight-line);
+  padding: var(--card-pad);
+}
+
+.quote {
+  margin: 0;
 }
 
 .result {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--highlight-text);
+  gap: var(--space-2);
+  font-size: var(--fs-small);
+  font-weight: 700;
 }
 
 .event {
-  margin-top: var(--space-3);
-  font-size: clamp(1.4rem, 2.8vw, 1.9rem);
-  line-height: 1.15;
+  margin-top: var(--space-2);
+  font-size: var(--fs-item);
 }
 
-.note {
-  margin-top: var(--space-3);
+.note,
+.excerpt {
+  margin-block: var(--space-3) var(--space-1);
   color: var(--text-muted);
-}
-
-.label {
-  margin-top: var(--space-5);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-dim);
-}
-
-.quoteLabel {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
-.team {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-top: var(--space-3);
-  list-style: none;
-}
-
-/* Plain pills, not links: the team is credited without sending the reader off the page. */
-.team li {
-  display: inline-flex;
-  align-items: center;
-  min-height: 36px;
-  padding: 0.3rem 0.75rem;
-  border: 1px solid var(--border-strong);
-  border-radius: 999px;
-  color: var(--text);
-  font-size: 0.88rem;
-}
-
-.video {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  min-height: 40px;
-  margin-top: var(--space-4);
-  font-weight: 500;
-  text-decoration: none;
-}
-
-.video:hover {
-  text-decoration: underline;
-}
-
-/*
- * A block of its own, separated from the award above by space and a rule, so the recommendation is
- * not read as part of the prize. It is a pull quote, not another card.
- */
-.quote {
-  display: flex;
-  flex-direction: column;
-  max-width: 62rem;
-  margin: clamp(40px, 6vw, 72px) 0 0;
-  padding-top: var(--space-5);
-  border-top: 2px solid var(--accent-line);
-}
-
-.quote blockquote {
-  margin: var(--space-4) 0 0;
-  font-size: clamp(1.1rem, 2vw, 1.35rem);
-  line-height: 1.6;
-  color: var(--text);
   text-wrap: pretty;
 }
 
-/* English page: the translation sits under the original, with less weight. */
-.translation {
-  margin-top: var(--space-4);
-  padding-top: var(--space-3);
-  border-top: 1px solid var(--border);
-  font-size: 0.95rem;
-  color: var(--text-muted);
-}
-
-.translation .original {
-  margin-bottom: var(--space-1);
-}
-
-.caption {
-  display: grid;
-  gap: 0.15rem;
-  margin-top: var(--space-5);
-  font-size: 0.9rem;
-  color: var(--text-muted);
-}
-
 .author {
+  display: block;
+  margin-top: var(--space-2);
   font-family: var(--font-display);
-  font-size: 1.02rem;
-  font-weight: 600;
-  color: var(--text);
+  font-size: var(--fs-item);
+  font-weight: 700;
+  line-height: 1.12;
 }
 
 .role {
-  color: var(--text);
-}
-
-.context {
-  font-size: 0.82rem;
+  display: block;
+  margin-top: var(--space-1);
+  font-size: var(--fs-small);
   color: var(--text-dim);
 }
 
+/* In the dialogs */
+.full {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.full blockquote {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
 .original {
-  margin-top: var(--space-1);
-  font-size: 0.82rem;
-  color: var(--text-muted);
+  font-size: var(--fs-small);
+  color: var(--text-dim);
 }
 
-/* Thumbnails of the same gallery, under the photo being shown. */
-.thumbs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-top: var(--space-2);
-  list-style: none;
-}
-
-.thumb {
-  display: block;
-  width: 84px;
-  padding: 0;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--surface-2);
-  overflow: hidden;
-  cursor: pointer;
-  opacity: 0.65;
-  transition: opacity 0.2s ease, border-color 0.2s ease;
-}
-
-.thumb img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
-}
-
-.thumb:hover {
-  opacity: 1;
-}
-
-.thumb[aria-current] {
-  border-color: var(--accent);
-  opacity: 1;
-}
-
-/* Previous and next inside the dialog, so the three photos read as one gallery. */
 .viewer {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--space-3);
 }
 
 .step {
-  display: inline-grid;
-  flex-shrink: 0;
+  display: grid;
   place-items: center;
   width: 44px;
   height: 44px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--bg);
   color: var(--text);
   cursor: pointer;
-}
-
-.step:hover {
-  border-color: var(--accent-line);
-  color: var(--accent);
 }
 
 .step svg {
@@ -240,37 +118,86 @@
   transform: rotate(-90deg);
 }
 
+.step:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* The team and the video stay in view under the photo. */
+.viewer img {
+  max-height: calc(92vh - 260px);
+  margin-inline: auto;
+}
+
+.about {
+  display: grid;
+  gap: var(--space-2);
+  width: 100%;
+  margin-top: var(--space-4);
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--space-4);
+}
+
 .counter {
-  display: block;
-  margin-top: 0.15rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
   color: var(--text-dim);
 }
 
-.photo {
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--surface-2);
-  overflow: hidden;
-  cursor: zoom-in;
+.credits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-2);
 }
 
-.photo:hover {
-  border-color: var(--accent-line);
-}
-
-.photo img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
-}
-
-.photoCaption {
-  font-size: 0.82rem;
+.team li {
+  display: inline;
   color: var(--text-muted);
+}
+
+.team li:not(:last-child)::after {
+  content: ', ';
+}
+
+.video {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: fit-content;
+  min-height: 44px;
+  font-weight: 700;
+}
+
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .prize {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .prize {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .viewer {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .viewer img {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .stepNext {
+    justify-self: end;
+  }
 }

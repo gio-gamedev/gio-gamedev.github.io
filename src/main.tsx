@@ -1,7 +1,5 @@
-import '@fontsource/chakra-petch/latin-600.css';
-import '@fontsource/chakra-petch/latin-700.css';
-import '@fontsource-variable/inter/wght.css';
-import '@fontsource-variable/jetbrains-mono/wght.css';
+import '@fontsource/saira-semi-condensed/latin-700.css';
+import '@fontsource-variable/figtree/wght.css';
 import './styles/global.css';
 import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
@@ -15,9 +13,14 @@ const { lang, page } = routeFromPath(location.pathname);
 // Each page loads its own code: the home page never downloads the catalog's filters, and the
 // catalog never downloads the home sections. The markup is already there (prerendered), so this
 // extra module only has to arrive before hydration.
-const load = page === 'projects' ? () => import('./pages/GalleryPage') : () => import('./pages/HomePage');
+const load = {
+  home: () => import('./pages/HomePage'),
+  // While the page is hidden, a normal build leaves its code and text out.
+  practice: () => (__SHOW_PRACTICE__ || __SHOW_DRAFTS__ ? import('./pages/PracticePage') : import('./pages/HomePage')),
+  projects: () => import('./pages/GalleryPage'),
+};
 
-load().then(({ default: Page }) => {
+load[page]().then(({ default: Page }) => {
   const app = (
     <StrictMode>
       <LanguageProvider lang={lang} page={page}>

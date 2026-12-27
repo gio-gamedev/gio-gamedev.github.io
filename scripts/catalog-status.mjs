@@ -119,7 +119,7 @@ const report = [
   `- Pendentes no pacote (no catálogo): ${inCatalog.filter((r) => r.title.status === 'pendente').length} · retidas após conferência: ${Object.keys(withheld).length}`,
   `- Problemas: ${errors.length ? errors.join('; ') : 'nenhum'}`,
   '',
-  '| Título | Status no pacote | No site | Tamanho original | Larguras publicadas | Enquadramento | Fonte | Observação |',
+  '| Título | Status no pacote | No site | Tamanho original | Larguras publicadas | Proporção | Fonte | Observação |',
   '|---|---|---|---|---|---|---|---|',
   ...rows.map(({ title, cover, note, extra }) =>
     [
@@ -128,7 +128,7 @@ const report = [
       cover ? 'sim' : 'não',
       (extra ?? title).width ? `${(extra ?? title).width}×${(extra ?? title).height}` : '—',
       cover ? cover.widths.join(', ') : '—',
-      cover?.fit ?? '—',
+      cover ? (cover.width / cover.height).toFixed(2) : '—',
       extra?.source_page ?? title.source_page ?? '—',
       note || title.notes || '',
     ]

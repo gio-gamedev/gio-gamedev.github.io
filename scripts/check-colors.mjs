@@ -8,6 +8,8 @@ const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'd
 async function collect(dir, files = []) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
     const file = path.join(dir, entry.name);
+    // The rule is for the site's own design; the official logos keep the brands' colors.
+    if (entry.isDirectory() && entry.name === 'brands') continue;
     if (entry.isDirectory()) await collect(file, files);
     else if (/\.(css|html|svg|js)$/.test(entry.name)) files.push(file);
   }

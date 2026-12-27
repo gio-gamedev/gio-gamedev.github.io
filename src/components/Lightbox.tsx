@@ -34,6 +34,8 @@ export function Lightbox({ open, title, closeLabel, onClose, variant = 'image', 
     if (!open && dialog.open) dialog.close();
   });
 
+  // Clicking the backdrop is an extra: Escape and the close button do the same from the keyboard.
+  // oxlint-disable jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions, jsx-a11y/no-noninteractive-tabindex
   return (
     <dialog
       ref={ref}
@@ -60,7 +62,10 @@ export function Lightbox({ open, title, closeLabel, onClose, variant = 'image', 
             <span className="sr-only">{closeLabel}</span>
           </button>
         </div>
-        <div className={styles.body}>{children}</div>
+        {/* A long text scrolls inside the dialog, so the arrow keys need to reach it. */}
+        <div className={styles.body} tabIndex={variant === 'text' ? 0 : undefined}>
+          {children}
+        </div>
       </div>
     </dialog>
   );
